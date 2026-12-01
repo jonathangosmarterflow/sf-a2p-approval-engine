@@ -118,7 +118,7 @@
   </footer>
 </div>
 <script src="../config.js?v=8.2.0"></script>
-<script src="../track.js?v=1" data-root="../" data-page="call" data-v="9.2.0"></script>
+<script src="../track.js?v=1" data-root="../" data-page="call" data-v="9.2.1"></script>
 <script>
 /* Country list: [code, name, continent]. Kept equal to ../index.html (the walk compares the two).
    Tier comes from QUALIFY_RULES in ../config.js, never from this list. */
@@ -182,6 +182,7 @@ var COUNTRIES = [
     if(!/^\+?[0-9 ().-]{7,24}$/.test(a.phone)||n<7||n>15) return need(f1,st1,MSG.phone,f1.elements.phone,b1);
     st1.className='status'; b1.disabled=true; b1.textContent='One moment...';
     var u=a2pUtm('call'); u.forEach(function(v,k){ a[k]=v; });
+    a.offer='call';   /* the worker files this step as a call request (a2p-j1-call-started), never as a deck download */
     post(C.leadEndpoint, a, C.leadTimeoutMs||6000).then(function(j){
       b1.disabled=false; b1.textContent=LABEL1;
       if(j.status===400&&MSG[j.field]) return need(f1,st1,MSG[j.field],f1.elements[j.field],b1);

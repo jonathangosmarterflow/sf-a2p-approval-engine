@@ -6,8 +6,16 @@
    NEVER reads or sends anything typed into a field: field NAMES and button labels only. NOTHING is stored on the
    visitor's device (no cookie, no localStorage, no sessionStorage): a random id lives in memory for this one page
    view, so the steps taken on a page count as one visit and two pages are never joined (outside review 2026-11-25).
-   A page never waits on, and never breaks on, its own measurement: every line here is inside a try. */
+   A page never waits on, and never breaks on, its own measurement: every line here is inside a try.
+   ONE exception to "nothing stored" (2026-12-01): the owner and the team mark THEIR OWN browser once by opening any
+   funnel page with ?sf_internal=1 (a first-party cookie sf_internal=1, one year); the worker then flags their rows as
+   tests so their own visits stay out of the numbers. ?sf_internal=0 removes it. A visitor never gets this cookie. */
 (function(){
+  try{
+    var qi=new URLSearchParams(location.search).get('sf_internal');
+    if(qi==='1') document.cookie='sf_internal=1; path=/; max-age=31536000; SameSite=Lax; Secure';
+    else if(qi==='0') document.cookie='sf_internal=; path=/; max-age=0; SameSite=Lax; Secure';
+  }catch(e){}
   try{
     var sc=document.currentScript; if(!sc||!window.fetch||!window.JSON) return;
     var ROOT=sc.getAttribute('data-root')||'./', PAGE=sc.getAttribute('data-page')||'', PV=sc.getAttribute('data-v')||'';
