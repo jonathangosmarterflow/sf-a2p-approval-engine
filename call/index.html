@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=7.0.1">
-<link rel="stylesheet" href="../sf.css?v=2">
+<link rel="stylesheet" href="../sf.css?v=3">
 <!-- The rule who qualifies lives in ../config.js (QUALIFY_RULES, a2pQualified): never copy it here. The four questions
      and their field names stay equal to the form in ../index.html (the walk compares them). Step 1 files the lead,
      step 2 files the answers and sends the free agent by email (worker api/optin), step 3 is qualified.html (the ONE
@@ -39,8 +39,11 @@
         <div class="q">First, where can your consultant reach you?</div>
     <form id="lead" class="qualify" novalidate>
       <div class="field">
-        <label for="f-first">First name</label>
-        <input id="f-first" name="first_name" type="text" placeholder="Alex" autocomplete="given-name" maxlength="60" required>
+        <label for="f-first" id="l-name">What's your name?</label>
+        <div class="namerow">
+          <input id="f-first" name="first_name" type="text" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="60" required>
+          <input id="f-last" name="last_name" type="text" placeholder="Last name" aria-label="Last name" autocomplete="family-name" maxlength="60" required>
+        </div>
       </div>
       <div class="field">
         <label for="f-email">Email</label>
@@ -114,7 +117,7 @@
   </footer>
 </div>
 <script src="../config.js?v=8.2.0"></script>
-<script src="../track.js?v=1" data-root="../" data-page="call" data-v="9.0.0"></script>
+<script src="../track.js?v=1" data-root="../" data-page="call" data-v="9.1.0"></script>
 <script>
 /* Country list: [code, name, continent]. Kept equal to ../index.html (the walk compares the two).
    Tier comes from QUALIFY_RULES in ../config.js, never from this list. */
@@ -138,7 +141,7 @@ var COUNTRIES = [
   var f1=document.getElementById('lead'), st1=document.getElementById('st1'), b1=document.getElementById('next1'), LABEL1=b1.textContent;
   var f=document.getElementById('gate'), st=document.getElementById('fstatus'), btn=document.getElementById('submit'), LABEL=btn.textContent;
   var sel=document.getElementById('f-country'), rn=document.getElementById('region-note');
-  var lead=null;   /* {first_name,email}: kept in memory only, for the second post; never in an address, never in an event */
+  var lead=null;   /* {first_name,last_name,email}: kept in memory only, for the second post; never in an address, never in an event */
   sel.innerHTML='<option value="">Choose your country</option>'+COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>';}).join('');
   function ev(state,props){ var p=props||{}; p.state=state; try{ a2pEvent('a2p_call_step',p); }catch(e){} }
   function val(name){var el=f.querySelector('[name="'+name+'"]:checked')||f.elements[name];return el&&el.value!=null?String(el.value).trim():'';}
@@ -166,13 +169,14 @@ var COUNTRIES = [
   }
   /* STEP 1: who they are. The lead is filed first; a worker error or a timeout never strands a human (they go on). */
   var EMAIL=/^[^\s@<>"',;:()[\]\\]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24}$/i;
-  var MSG={first_name:'Type your first name (letters only).',email:'That email looks off. Check it and try again.',phone:'Type your phone number, with the country code outside the US and Canada.'};
+  var MSG={first_name:'Type your first name (letters only).',last_name:'Type your last name (letters only).',email:'That email looks off. Check it and try again.',phone:'Type your phone number, with the country code outside the US and Canada.'};
   f1.addEventListener('submit',function(e){
     e.preventDefault();
     if(b1.disabled) return;
-    var a={first_name:f1.elements.first_name.value.trim(), email:f1.elements.email.value.trim(), phone:f1.elements.phone.value.trim(), hp:f1.elements.hp.value};
+    var a={first_name:f1.elements.first_name.value.trim(), last_name:f1.elements.last_name.value.trim(), email:f1.elements.email.value.trim(), phone:f1.elements.phone.value.trim(), hp:f1.elements.hp.value};
     var n=a.phone.replace(/\D/g,'').length;
     if(!a.first_name||/https?:|www\.|@/i.test(a.first_name)) return need(f1,st1,MSG.first_name,f1.elements.first_name,b1);
+    if(!a.last_name||/https?:|www\.|@/i.test(a.last_name)) return need(f1,st1,MSG.last_name,f1.elements.last_name,b1);
     if(!EMAIL.test(a.email)) return need(f1,st1,MSG.email,f1.elements.email,b1);
     if(!/^\+?[0-9 ().-]{7,24}$/.test(a.phone)||n<7||n>15) return need(f1,st1,MSG.phone,f1.elements.phone,b1);
     st1.className='status'; b1.disabled=true; b1.textContent='One moment...';
@@ -180,7 +184,7 @@ var COUNTRIES = [
     post(C.leadEndpoint, a, C.leadTimeoutMs||6000).then(function(j){
       b1.disabled=false; b1.textContent=LABEL1;
       if(j.status===400&&MSG[j.field]) return need(f1,st1,MSG[j.field],f1.elements[j.field],b1);
-      lead={first_name:a.first_name,email:a.email};
+      lead={first_name:a.first_name,last_name:a.last_name,email:a.email};
       ev('1-done',{}); show(2); ev('2-view',{});
     });
   });
@@ -220,7 +224,7 @@ var COUNTRIES = [
     a2pEvent(a.gate==='yes'?'a2p_gate_yes':'a2p_gate_no',{q_tier:a2pTier(c),q_country:c,q_gate:a.gate,q_transfer:tr,q_kind:kd});
     btn.disabled=true; btn.textContent='One moment...';
     /* the answers are filed with the lead, and the worker emails the free agent once (it decides the lane itself) */
-    var body={first_name:lead?lead.first_name:'', email:lead?lead.email:'', hp:'', country:c};
+    var body={first_name:lead?lead.first_name:'', last_name:lead?lead.last_name:'', email:lead?lead.email:'', hp:'', country:c};
     if(!out) body.gate=a.gate;
     var done=lead?post(R.answersEndpoint||'api/optin', body, C.answersTimeoutMs||4000):Promise.resolve({status:0});
     done.then(function(j){
