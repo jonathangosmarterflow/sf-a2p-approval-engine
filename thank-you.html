@@ -8,30 +8,33 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<title>Thank you, your kit is on its way | Smarter Flow</title>
+<title>Thank you, your kit is ready | Smarter Flow</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=6.0.3">
 <link rel="stylesheet" href="sf.css?v=2">
-<!-- v8 2026-11-17: the free opt-in (buy.html) lands here after the worker said 200. The kit is delivered by EMAIL
-     (his decision: he wants the email list); this page never shows the download link. -->
+<!-- v8 2026-11-17: the free opt-in (buy.html) lands here after the worker said 200.
+     2026-12-01 (RULES.md H18: a free thing is delivered on the page the moment the form is sent; an email is only a
+     copy): the first card opens the kit delivery page (a2p-kit-a6e0a7b80b55/) with one solid button. The worker still
+     emails the kit once, as a copy (some inboxes put it in spam). No name, email or phone is ever in this address. -->
 </head>
 <body class="sfp">
 <nav class="top"><div class="wrap"><a class="wordmark" href="https://gosmarterflow.com">Smarter<b>Flow</b></a></div></nav>
 <main><div class="wrap">
   <section class="card primary" style="margin-top:32px" id="done">
     <p class="eyebrow">Thank you</p>
-    <h1 style="font-size:28px">Your kit is on its way</h1>
-    <p class="okline" id="arrives">Your A2P Approval Agent kit arrives by email within the next few minutes.</p>
-    <p id="issues">If you have any issues, email <a href="mailto:jonathan@gosmarterflow.com">jonathan@gosmarterflow.com</a>.</p>
-    <p class="small">Not in your inbox? Look in spam or promotions, and check the email you typed on the form.</p>
+    <h1 style="font-size:28px">Your kit is ready</h1>
+    <p class="okline" id="ready">Your A2P Approval Agent kit is ready now.</p>
+    <a class="btn" id="kit" href="a2p-kit-a6e0a7b80b55/">Open your kit &#8594;</a>
+    <p class="small" id="emailcopy" style="margin-top:12px">We also emailed you a copy. It may sit in spam or promotions.</p>
+    <p id="issues" style="margin-top:10px">If you have any issues, email <a href="mailto:jonathan@gosmarterflow.com">jonathan@gosmarterflow.com</a>.</p>
   </section>
   <section class="card">
-    <h2>When it arrives</h2>
+    <h2>How to use it</h2>
     <ol class="steps">
-      <li>Open the link in the email and download the zip.</li>
-      <li>Start a new chat in Claude, ChatGPT or Gemini, attach the one file A2P-AGENT-ONE-FILE.md and paste the start line from the email.</li>
+      <li>Open your kit and download the zip.</li>
+      <li>Start a new chat in Claude, ChatGPT or Gemini, attach the one file A2P-AGENT-ONE-FILE.md and paste the start line from the kit page.</li>
       <li>Give it your links and answer what it asks, one thing at a time. Check every line, then you click Submit.</li>
     </ol>
   </section>
@@ -46,13 +49,16 @@
   <p>&copy; 2026 Smarter Flow. <a href="https://gosmarterflow.com/privacy-policy">Privacy notice</a></p>
 </div></footer>
 <script src="config.js?v=8.1.0"></script>
-<script src="track.js?v=1" data-root="./" data-page="thank-you" data-v="9.0.0"></script>
+<script src="track.js?v=1" data-root="./" data-page="thank-you" data-v="9.1.0"></script>
 <script>
 (function(){
   /* No email or name ever reaches this address. Only a "came from the opt-in" flag is recorded. */
-  var q=new URLSearchParams(location.search);
+  var q=new URLSearchParams(location.search), from=q.get('from')==='optin'?'optin':'direct';
+  /* a direct visit (no opt-in just now) still gets the kit button; only the "we emailed you a copy" line is hidden */
+  if(from!=='optin') document.getElementById('emailcopy').hidden=true;
+  document.getElementById('kit').addEventListener('click',function(){ a2pEvent('a2p_kit_open',{state:from}); });
   document.getElementById('dfy').href='index.html?'+a2pUtm('thank-you').toString()+'#dfy';
-  a2pEvent('a2p_thankyou_view',{state:q.get('from')==='optin'?'optin':'direct'});
+  a2pEvent('a2p_thankyou_view',{state:from});
 })();
 </script>
 </body>
