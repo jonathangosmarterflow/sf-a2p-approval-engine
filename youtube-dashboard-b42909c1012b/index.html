@@ -1,0 +1,416 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="build-id" content="9ae6add5c56d"><meta name="color-scheme" content="light dark"><title>YouTube Data</title><style>
+/* ==========================================================================
+   Business Dashboard template (founder only). One file, zero network requests.
+   Brand: Smarter Flow master brand, Direction v2 Electric (brand/tokens.css).
+   The page prints strings from the JSON verbatim. No arithmetic on values.
+   ========================================================================== */
+:root{
+  /* brand tokens, mirrored from ~/.claude/brand/tokens.css */
+  --vio:#7c3aed; --ind:#4f46e5; --pk:#db2777; --pk-soft:#c4489f;
+  --ink:#191627; --muted:#5f5a75; --muted2:#7d7793;
+  --bg:#ffffff; --bg-soft:#faf8ff; --soft:#faf8ff; --line:#eae6f6;
+  --grad:linear-gradient(100deg,var(--ind),var(--vio) 60%,var(--pk-soft));
+  --head:'Sora','Avenir Next','Avenir',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+
+  /* roles (light) */
+  --page:var(--bg-soft);
+  --card:var(--bg);
+  --sunk:var(--bg-soft);
+  --text:var(--ink);
+  --text-2:var(--muted);
+  --text-3:var(--muted2);
+  --rule:var(--line);
+  --rule-2:#d9d2f2;
+  --accent:var(--ind);
+  --attn:var(--pk);
+  --attn-wash:rgba(219,39,119,.06);
+  --bar:var(--ind);
+  --inv-bg:var(--ink);
+  --inv-text:#ffffff;
+  --nav-bg:rgba(250,248,255,.92);
+  --word-grad:linear-gradient(100deg,var(--ind),var(--pk));
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    /* brand dark stage values (brand.md, "Dark stage variant") */
+    --page:#191430;
+    --card:#221a45;
+    --sunk:#1d163a;
+    --text:#ffffff;
+    --text-2:#d9d2f2;
+    --text-3:rgba(201,194,228,.74);
+    --rule:#3b2a68;
+    --rule-2:#4a3880;
+    --accent:#8b7bff;
+    --attn:#ff8fd2;
+    --attn-wash:rgba(255,143,210,.08);
+    --bar:#8b7bff;
+    --inv-bg:#d9d2f2;
+    --inv-text:#191627;
+    --nav-bg:rgba(25,20,48,.92);
+    --word-grad:linear-gradient(90deg,#8b7bff,#f0abfc);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,dl,dd,dt,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+table{border-collapse:collapse;width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1520px;margin:0 auto;padding:0 32px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:30px;padding-bottom:18px;flex-wrap:wrap}
+.brandline{font-family:var(--head);font-weight:800;letter-spacing:-.03em;font-size:14px;color:var(--text)}
+.brandline b{background:var(--word-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:var(--head);font-weight:800;letter-spacing:-.035em;font-size:32px;line-height:1.1;margin-top:4px}
+.top-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--rule-2);border-radius:999px;padding:4px 10px 4px 8px;color:var(--text-2)}
+.lock svg{width:11px;height:11px}
+.fresh{display:flex;gap:22px;flex-wrap:wrap}
+.fresh div{display:flex;flex-direction:column}
+.fresh dt{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.fresh dd{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- banners (neutral inverse, never the attention color) ---------- */
+.banner{display:flex;gap:12px;align-items:flex-start;background:var(--inv-bg);color:var(--inv-text);border-radius:10px;
+  padding:12px 16px;margin-bottom:10px;font-size:14px;line-height:1.4}
+.banner svg{width:16px;height:16px;flex:none;margin-top:2px}
+.banner b{font-weight:700;letter-spacing:.06em;font-size:11.5px;text-transform:uppercase;white-space:nowrap;margin-top:2px}
+.banner .big{font-weight:650;font-size:15px}
+
+/* ---------- sticky mini-nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--rule);border-top:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:16px}
+.nav ol{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:6px 0;margin-left:-10px}
+.nav ol::-webkit-scrollbar{display:none}
+.nav a{display:block;white-space:nowrap;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--text-2);padding:6px 10px;border-radius:7px}
+.nav a:hover{color:var(--text)}
+.nav a[aria-current="true"]{color:var(--accent);background:var(--card);box-shadow:inset 0 0 0 1px var(--rule)}
+.nav-asof{font-size:11.5px;color:var(--text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nav-asof b{font-weight:650;color:var(--text)}
+
+/* ---------- sections ---------- */
+section{padding-top:38px;scroll-margin-top:44px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-family:var(--head);font-weight:700;letter-spacing:-.025em;font-size:20px;line-height:1.2}
+.sec-sub{font-size:12.5px;color:var(--text-2);margin-top:3px;max-width:86ch}
+.sec-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;min-width:0}
+.card-pad{padding:16px 18px}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 18px 0}
+h3.card-t{font-size:13.5px;font-weight:700;letter-spacing:-.005em}
+.card-m{font-size:11.5px;color:var(--text-2)}
+.split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
+.stack{display:grid;gap:14px;min-width:0}
+.small{font-size:12px;color:var(--text-2)}
+.notes{margin-top:10px;display:grid;gap:3px}
+.notes li{font-size:12px;color:var(--text-2);padding-left:12px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:var(--text-3)}
+.empty{display:flex;gap:10px;align-items:flex-start;border:1px dotted var(--rule-2);border-radius:10px;padding:13px 16px;color:var(--text-2);font-size:13px}
+.empty b{color:var(--text);font-weight:650}
+.empty svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--text-3)}
+.card > .empty{border:0;padding:16px 18px}
+
+/* ---------- state tags: six displays, always in words ---------- */
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;line-height:1.25;white-space:nowrap;border-radius:5px;padding:2px 6px;
+  border:1px solid transparent;color:var(--text-2);vertical-align:middle}
+.tag svg{width:11px;height:11px;flex:none}
+.tag b{font-weight:750;letter-spacing:.07em}
+.tag .tag-q{font-weight:500}
+.tag-ok{padding-left:0;padding-right:0;color:var(--text-3)}
+.tag-thin{border:1px dashed var(--text-2);color:var(--text)}
+.tag-zero{border:1px solid var(--text-2);color:var(--text)}
+.tag-unknown{background:var(--rule);color:var(--text)}
+.tag-stale{background:var(--inv-bg);color:var(--inv-text)}
+.tag-pending{border:1px dotted var(--text-2);color:var(--text-2)}
+.tags{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;align-items:center}
+
+/* ---------- tiles ---------- */
+.hl{container-type:inline-size}
+.hl-flow{--cols:5;--gap:12px;--colw:calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));display:flex;flex-wrap:wrap;gap:22px var(--gap);align-items:stretch}
+@container (max-width:1299px){.hl-flow{--cols:4}}
+@container (max-width:979px){.hl-flow{--cols:3}}
+@container (max-width:719px){.hl-flow{--cols:2}}
+@container (max-width:469px){.hl-flow{--cols:1}}
+.hgrp{flex:0 0 auto;width:min(100cqw,calc(var(--n) * var(--colw) + (var(--n) - 1) * var(--gap)));display:flex;flex-direction:column;min-width:0}
+.hgrp-full{width:100%}
+.hgrp-h{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-2);margin-bottom:8px;white-space:nowrap}
+.hgrp-h::after{content:"";flex:1;height:1px;background:var(--rule-2)}
+.hgrp-h span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-3);font-size:11.5px}
+.hgrp > .tiles{flex:1;grid-template-columns:repeat(auto-fill,minmax(calc(var(--colw) - 2px),1fr));gap:var(--gap)}
+.hgrp-full > .tiles{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:13px 15px 11px}
+.tile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 10px;flex-wrap:wrap}
+.tile-label{font-size:12.5px;font-weight:600;color:var(--text-2);line-height:1.3;flex:1 1 9ch;min-width:0}
+.val{font-weight:700;letter-spacing:-.025em;line-height:1.12;margin-top:9px;overflow-wrap:anywhere;color:var(--text)}
+.val.s1{font-size:34px}
+.val.s2{font-size:27px}
+.val.s3{font-size:19px;letter-spacing:-.015em;line-height:1.2}
+.val.s4{font-size:15.5px;letter-spacing:-.005em;line-height:1.28;font-weight:650}
+.meta{display:grid;gap:2px;margin-top:9px;font-size:12px;color:var(--text-2);line-height:1.4}
+.meta p{overflow-wrap:anywhere}
+.meta .k{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-right:6px}
+.meta .gap{display:inline-block;width:14px}
+.prev{font-size:12px;color:var(--text-2);margin-top:7px}
+.prev i{font-style:normal;color:var(--text-3)}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-top:9px;padding-top:8px;border-top:1px solid var(--rule);font-size:12px;line-height:1.4}
+.parts span{color:var(--text-2);min-width:0;overflow-wrap:anywhere}
+.parts b{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.note{font-size:12px;color:var(--text-2);margin-top:8px}
+.tile-foot{margin-top:auto;padding-top:11px}
+.decision{border-top:1px solid var(--rule);padding-top:9px;font-size:12px;color:var(--text-2);line-height:1.4}
+.decision b,.missing b{font-weight:700;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-right:5px}
+.source{font-size:11px;color:var(--text-3);margin-top:6px}
+
+/* THIN: a small sample must look small */
+.tile-thin{background:transparent;border-style:dashed;border-color:var(--rule-2)}
+.tile-thin .val{font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--text-2);line-height:1.2}
+.tile-thin .meta .k-n{color:var(--text);font-weight:650}
+/* UNKNOWN: never a zero */
+.tile-unknown{background:transparent}
+.tile-unknown .val{font-size:19px;font-weight:600;color:var(--text-2);letter-spacing:-.01em}
+.tile-unknown .note{color:var(--text);margin-top:6px}
+/* STALE: last verified value, greyed */
+.tile-stale .val{color:var(--text-2)}
+/* PENDING: grouped last, smaller */
+.tiles-sm{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+.tile-pending{background:transparent;border-style:dotted;border-color:var(--rule-2);padding:10px 12px 10px}
+.tile-pending .tile-label{font-size:12px}
+.tile-pending .val{font-size:15px;font-weight:650;color:var(--text-2);letter-spacing:0;margin-top:6px}
+.tile-pending .missing{font-size:12px;color:var(--text);margin-top:5px;line-height:1.4}
+.tile-pending .decision{border-top:0;padding-top:0;font-size:11.5px}
+.tile-pending .tile-foot{padding-top:7px}
+
+/* ---------- this week ---------- */
+.week{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-2);display:flex;align-items:center;gap:7px}
+.touch{margin-top:8px}
+.touch li{padding:9px 0;border-top:1px solid var(--rule)}
+.touch li:first-child{border-top:0}
+.t-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.touch .who{font-weight:650;font-size:14.5px;min-width:0}
+.touch .wait{white-space:nowrap;font-size:12px;color:var(--text-2)}
+.touch .wait b{font-weight:700;font-size:14.5px;color:var(--text);font-variant-numeric:tabular-nums;margin-left:4px}
+.t-meta{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:3px;font-size:12.5px;color:var(--text)}
+.t-meta i{font-style:normal;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-right:6px}
+.touch .why{color:var(--text-2)}
+.calm{font-size:15px;font-weight:600;margin-top:12px}
+.week-meta{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);display:grid;gap:3px;font-size:12px;color:var(--text-2)}
+.week-meta b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+
+/* the constraint: the only place the attention color is used */
+.constraint.is-named{border-color:var(--attn);background:linear-gradient(var(--attn-wash),var(--attn-wash)),var(--card)}
+.constraint.is-named .eyebrow{color:var(--attn)}
+.constraint.is-named .eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--attn)}
+.c-stage{font-family:var(--head);font-weight:700;font-size:26px;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.c-none{font-size:16px;font-weight:600;margin-top:10px;line-height:1.35}
+.c-why{font-size:13px;color:var(--text-2);margin-top:6px}
+.c-foot{margin-top:14px;display:grid;gap:5px;font-size:12px;color:var(--text-2);line-height:1.45}
+.c-foot b{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-right:6px}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:26px;margin-top:16px}
+.step{position:relative;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--card);min-width:0}
+.step + .step::before{content:"";position:absolute;left:-17px;top:50%;width:7px;height:7px;border-top:1.5px solid var(--text-3);border-right:1.5px solid var(--text-3);transform:translateY(-50%) rotate(45deg)}
+.step-name{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.step-in{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.step-in small{font-size:11.5px;font-weight:500;color:var(--text-2);letter-spacing:0;margin-left:5px}
+.step-bar{height:4px;border-radius:0 3px 3px 0;background:var(--bar);margin-top:7px;min-width:2px}
+.step-io{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:7px}
+.step-io b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+.step.is-c{border-color:var(--attn)}
+.step.is-c .step-name{color:var(--attn)}
+.step.is-c .step-bar{background:var(--attn)}
+.step.is-c .lost b{color:var(--attn)}
+
+/* ---------- window toggle (one control for the page) ---------- */
+.seg{display:inline-flex;border:1px solid var(--rule-2);border-radius:8px;padding:2px;background:var(--card)}
+.seg button{border:0;background:transparent;border-radius:6px;padding:4px 11px;font-size:12px;font-weight:650;color:var(--text-2);cursor:pointer;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--inv-bg);color:var(--inv-text)}
+.seg button:focus-visible,.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg-l{font-size:11.5px;color:var(--text-2)}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto}
+.tbl th,.tbl td{padding:7px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--rule);font-size:13px}
+.tbl thead th{border-top:0;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);vertical-align:bottom;padding-top:12px;padding-bottom:7px}
+.tbl th:first-child,.tbl td:first-child{padding-left:18px}
+.tbl th:last-child,.tbl td:last-child{padding-right:18px}
+.tbl tbody th{font-weight:600}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .d{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.total th,.tbl tr.total td{border-top:1.5px solid var(--text-3);font-weight:700}
+.tbl .q{color:var(--text-2)}
+.tbl td:empty::after,.tbl .blank::after{content:"\00B7";color:var(--text-3)}
+.tbl tfoot td{font-size:12px;color:var(--text-2)}
+.th-sub{display:block;font-weight:500;letter-spacing:0;text-transform:none;font-size:11px;color:var(--text-3);margin-top:1px}
+.card-foot{padding:9px 18px 13px;border-top:1px solid var(--rule);font-size:12px;color:var(--text-2)}
+
+/* ---------- bars (one hue, value at the tip, never a second color) ---------- */
+.bars{display:grid;gap:7px;padding:14px 18px 16px}
+.bar-row{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr);gap:12px;align-items:center}
+.bar-l{font-size:13px;min-width:0}
+.bar-t{display:flex;align-items:center;gap:8px;min-width:0}
+.bar{height:10px;border-radius:0 4px 4px 0;background:var(--bar);min-width:2px;flex:0 0 auto}
+.bar-v{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.bar-apart{margin:0 18px;padding:10px 0 14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--text-2)}
+.bar-apart b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+.act{padding:8px 18px 14px}
+.act li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--rule);font-size:13px}
+.act li:first-child{border-top:0}
+.act b{font-weight:650;font-variant-numeric:tabular-nums}
+
+/* ---------- per consultant ---------- */
+.ctable th,.ctable td{padding:11px 14px;vertical-align:top;border-top:1px solid var(--rule);text-align:left}
+.ctable thead th{border-top:0;padding-top:13px;padding-bottom:9px;font-family:var(--head);font-size:14px;font-weight:700;letter-spacing:-.01em}
+.ctable thead th:first-child{font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);vertical-align:bottom}
+.ctable th:first-child,.ctable td:first-child{padding-left:18px;width:25%}
+.ctable td + td,.ctable thead th + th{border-left:1px solid var(--rule)}
+.ctable tbody th{font-weight:600;font-size:13px}
+.ctable tbody th span{display:block;font-weight:500;font-size:11.5px;color:var(--text-2);margin-top:2px}
+.ccell{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:4px 18px;align-items:start}
+.c-v{text-align:right}
+.c-d{font-size:17px;font-weight:700;letter-spacing:-.015em;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
+.c-d.long{font-size:13.5px;font-weight:650;letter-spacing:0;line-height:1.3}
+.c-v .tag{margin-top:4px}
+.c-m{font-size:12px;color:var(--text-2);line-height:1.4;min-width:0}
+.c-m .k{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-right:5px}
+.c-m p + p{margin-top:2px}
+td[data-state="thin"] .c-d{font-size:13.5px;font-weight:500;color:var(--text-2);letter-spacing:0}
+td[data-state="thin"] .c-n{color:var(--text);font-weight:650}
+td[data-state="unknown"] .c-d,td[data-state="pending"] .c-d{font-size:13.5px;font-weight:600;color:var(--text-2);letter-spacing:0}
+td[data-state="stale"] .c-d{color:var(--text-2)}
+
+/* ---------- reconciliation ---------- */
+.recon td,.recon th{font-size:12.5px;padding:6px 9px}
+.recon .mk{width:26px;padding-right:0}
+.recon .mk::after{content:none !important}
+.mark{display:inline-block;width:8px;height:8px;background:var(--text);transform:rotate(45deg);margin-top:5px}
+.recon tr.look td{background:var(--sunk)}
+.recon .who{font-weight:600;min-width:14em}
+.verdict{font-weight:700;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+.verdict.open{border:1px solid var(--text-2);border-radius:5px;padding:1px 6px}
+.issues span{display:block}
+.issues span + span{margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--text-2)}
+.legend b{color:var(--text);font-weight:650}
+
+/* ---------- data quality ---------- */
+.qwrap{overflow:hidden;padding:4px 18px 8px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 28px;margin-top:-1px}
+.qi{padding:9px 0;border-top:1px solid var(--rule);min-width:0}
+.qi-t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.qi-l{font-size:13px;font-weight:600;min-width:0}
+.qi-v{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qi-b{display:flex;gap:8px;align-items:flex-start;margin-top:3px;font-size:12px;color:var(--text-2)}
+.qi-b .tag{margin-top:1px}
+.qi[data-state="thin"] .qi-v,.qi[data-state="stale"] .qi-v{color:var(--text-2);font-weight:500}
+
+/* ---------- backlog ---------- */
+.rank{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border:1px solid var(--rule-2);border-radius:6px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- footer ---------- */
+footer{margin-top:44px;border-top:1px solid var(--rule);padding:22px 0 56px;font-size:12px;color:var(--text-2)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px}
+.foot p + p{margin-top:4px}
+.foot code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--text)}
+.six{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:baseline}
+.six dt{white-space:nowrap}
+.foot h4{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .week,.split{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  .wrap{padding:0 16px}
+  h1{font-size:26px}
+  .top{align-items:flex-start;padding-top:22px}
+  .fresh{gap:16px}
+  .tiles,.tiles-sm{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .hgrp-h span{display:none}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-auto-flow:row;gap:20px}
+  .step + .step::before{left:50%;top:-13px;transform:translateX(-50%) rotate(135deg)}
+  .bar-row{grid-template-columns:minmax(0,1fr);gap:3px}
+  .qgrid{grid-template-columns:minmax(0,1fr)}
+  .nav-asof{display:none}
+  .card-pad{padding:14px}
+  /* consultant matrix becomes one block per metric */
+  .ctable,.ctable tbody,.ctable tr,.ctable th,.ctable td{display:block;width:auto}
+  .ctable thead{display:none}
+  .ctable th:first-child,.ctable td:first-child{width:auto}
+  .ctable tbody th,.ctable tbody th:first-child{padding:12px 14px 4px;border-top:1px solid var(--rule)}
+  .ctable tbody tr:first-child th{border-top:0}
+  .ctable td,.ctable td:first-child{border-top:0;border-left:0 !important;padding:8px 14px 10px}
+  .ctable td::before{content:attr(data-name);display:block;font-family:var(--head);font-weight:700;font-size:12.5px;margin-bottom:5px}
+  .ccell{grid-template-columns:minmax(0,8.8em) minmax(0,1fr);gap:4px 12px}
+  .c-v{text-align:left}
+}
+@media (max-width:480px){
+  .tiles,.tiles-sm{grid-template-columns:minmax(0,1fr)}
+  .fresh dd{font-size:12.5px}
+}
+
+/* ---------- print: light, no chrome, the selected window only ---------- */
+@media print{
+  :root{--page:#ffffff;--card:#ffffff;--sunk:#faf8ff;--text:#191627;--text-2:#5f5a75;--text-3:#7d7793;--rule:#eae6f6;--rule-2:#d9d2f2;
+    --accent:#4f46e5;--attn:#db2777;--attn-wash:rgba(219,39,119,.06);--bar:#4f46e5;--inv-bg:#191627;--inv-text:#ffffff;
+    --word-grad:linear-gradient(100deg,#4f46e5,#db2777)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11.5px}
+  .wrap{max-width:none;padding:0}
+  .nav,.seg{display:none !important}
+  .print-win{display:inline !important}
+  section{padding-top:22px}
+  .tile,.card,.qi,.step,tr{break-inside:avoid}
+  h2,.sec-head{break-after:avoid}
+  .scroll{overflow:visible}
+  @page{margin:12mm}
+}
+.print-win{display:none;font-size:12px;color:var(--text-2)}
+
+/* yt-data additions: the funnel chain per video (same tokens, attention color only on the weakest step) */
+.answer{font-family:var(--head);font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1.25;margin-top:8px}
+.vcard{margin-top:14px}
+.vhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;padding:16px 18px 0}
+.vtitle{font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:-.015em;line-height:1.3;max-width:70ch}
+.vmeta{font-size:12px;color:var(--text-2);margin-top:4px}
+.verdict-l{font-size:14px;font-weight:650;margin-top:8px}
+.chain{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:22px;padding:14px 18px 4px;overflow-x:auto}
+.chain .step{padding:9px 10px}
+.chain .step-in{font-size:20px}
+.conv{font-size:11.5px;color:var(--text-2);margin-top:5px;line-height:1.35}
+.yt-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:12px 18px 16px}
+.mini{border:1px solid var(--rule);border-radius:9px;padding:7px 9px;min-width:0}
+.mini .l{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.mini .v{font-size:15px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.mini.p{border-style:dotted}
+.mini.p .v{font-size:12.5px;font-weight:650;color:var(--text-2)}
+.spark{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-2)}
+.spark svg{width:150px;height:34px}
+.spark path{fill:none;stroke:var(--bar);stroke-width:2}
+.spark circle{fill:var(--bar)}
+.weak{font-size:12.5px;padding:0 18px 14px;color:var(--text)}
+.weak b{color:var(--attn)}
+.alerts li{padding:9px 18px;border-top:1px solid var(--rule);font-size:13px}
+.alerts li:first-child{border-top:0}
+.lvl{font-weight:800;font-size:11px;letter-spacing:.07em;margin-right:8px}
+.lvl.ALERT{color:var(--attn)}
+.pend li{padding:9px 18px;border-top:1px solid var(--rule);font-size:13px}
+.pend li:first-child{border-top:0}
+.pend .m{display:block;font-size:12px;color:var(--text-2);margin-top:2px}
+.pend .first{font-weight:700}
+.nl li{padding:6px 18px;border-top:1px solid var(--rule);font-size:13px;display:flex;justify-content:space-between;gap:12px}
+.nl li:first-child{border-top:0}
+@media (max-width:820px){.chain{grid-auto-flow:row;grid-auto-columns:auto}.chain .step + .step::before{left:50%;top:-13px;transform:translateX(-50%) rotate(135deg)}}
+</style></head><body><div class="wrap"><header class="top"><div><div class="brandline">Smarter <b>Flow</b> and HVAC Foundry</div><h1>YouTube Data</h1></div><div class="top-r"><span class="lock">Counts only, unlisted</span><dl class="fresh"><div><dt>As of</dt><dd data-k="meta.as_of">Tue Dec 1, 5:48 pm ET</dd></div><div><dt>Version</dt><dd>yt-data 1.0 (2026-12-01)</dd></div></dl></div></header></div><main class="wrap"><section id="answer"><div class="card card-pad"><div class="eyebrow">Are the videos working?</div><p class="answer" data-k="answer">Yes for 1 of 1 public videos (a2p-approval-engine).</p></div></section><section id="brands"><div class="sec-head"><div><h2>Per brand</h2><p class="sec-sub">Leads, booked and customers add up each video's own window (since its publish minute).</p></div></div><div class="hl"><div class="hl-flow"><div class="hgrp hgrp-full"><div class="hgrp-h">Smarter Flow <span>channel live</span></div><div class="tiles"><div class="tile"><div class="tile-top"><span class="tile-label">Videos live</span></div><div class="val s2"><span data-k="b.JN.videos_live" data-s="ok">1</span></div><div class="meta"><p><span class="k">Window</span>now</p><p><span class="k">As of</span>2026-12-01</p></div></div><div class="tile"><div class="tile-top"><span class="tile-label">Subscribers</span></div><div class="val s2"><span data-k="b.JN.subscribers" data-s="ok">4,380</span></div><div class="meta"><p><span class="k">Window</span>now</p><p><span class="k">As of</span>2026-12-01</p></div></div><div class="tile"><div class="tile-top"><span class="tile-label">Views</span></div><div class="val s2"><span data-k="b.JN.views" data-s="ok">9</span></div><div class="meta"><p><span class="k">Window</span>all time, our tracked videos</p><p><span class="k">As of</span>2026-12-01</p></div></div><div class="tile"><div class="tile-top"><span class="tile-label">Leads</span></div><div class="val s2"><span data-k="b.JN.leads" data-s="ok">2</span></div><div class="meta"><p><span class="k">Window</span>each video&#x27;s window</p><p><span class="k">As of</span>2026-12-01</p></div></div><div class="tile"><div class="tile-top"><span class="tile-label">Booked calls</span><span class="tag tag-zero"><b>ZERO</b></span></div><div class="val s2"><span data-k="b.JN.booked" data-s="zero">0</span></div><div class="meta"><p><span class="k">Window</span>each video&#x27;s window</p><p><span class="k">As of</span>2026-12-01</p></div></div><div class="tile"><div class="tile-top"><span class="tile-label">Customers (won)</span><span class="tag tag-zero"><b>ZERO</b></span></div><div class="val s2"><span data-k="b.JN.won" data-s="zero">0</span></div><div class="meta"><p><span class="k">Window</span>each video&#x27;s window</p><p><span class="k">As of</span>2026-12-01</p></div></div></div></div><div class="hgrp hgrp-full"><div class="hgrp-h">HVAC Foundry <span>channel not live (404)</span></div><div class="tiles"><div class="tile"><div class="tile-top"><span class="tile-label">Videos live</span><span class="tag tag-zero"><b>ZERO</b></span></div><div class="val s2"><span data-k="b.HF.videos_live" data-s="zero">0</span></div><div class="meta"><p><span class="k">Window</span>now</p><p><span class="k">As of</span>2026-12-01</p></div></div><div class="tile tile-pending"><div class="tile-top"><span class="tile-label">Subscribers</span><span class="tag tag-pending"><b>PENDING</b></span></div><div class="val s2"><span data-k="b.HF.subscribers" data-s="pending">Pending</span></div><div class="meta"><p><span class="k">Window</span>now</p><p><span class="k">As of</span>2026-12-01</p><p class="missing"><b>Missing</b>the channel does not exist on YouTube yet (channel not live (404))</p></div></div><div class="tile tile-pending"><div class="tile-top"><span class="tile-label">Views</span><span class="tag tag-pending"><b>PENDING</b></span></div><div class="val s2"><span data-k="b.HF.views" data-s="pending">Pending</span></div><div class="meta"><p><span class="k">Window</span>all time, our tracked videos</p><p><span class="k">As of</span>2026-12-01</p><p class="missing"><b>Missing</b>no tracked video is public yet</p></div></div><div class="tile tile-pending"><div class="tile-top"><span class="tile-label">Leads</span><span class="tag tag-pending"><b>PENDING</b></span></div><div class="val s2"><span data-k="b.HF.leads" data-s="pending">Pending</span></div><div class="meta"><p><span class="k">Window</span>each video&#x27;s window</p><p><span class="k">As of</span>2026-12-01</p><p class="missing"><b>Missing</b>no tracked video is public yet</p></div></div><div class="tile tile-pending"><div class="tile-top"><span class="tile-label">Booked calls</span><span class="tag tag-pending"><b>PENDING</b></span></div><div class="val s2"><span data-k="b.HF.booked" data-s="pending">Pending</span></div><div class="meta"><p><span class="k">Window</span>each video&#x27;s window</p><p><span class="k">As of</span>2026-12-01</p><p class="missing"><b>Missing</b>no tracked video is public yet</p></div></div><div class="tile tile-pending"><div class="tile-top"><span class="tile-label">Customers (won)</span><span class="tag tag-pending"><b>PENDING</b></span></div><div class="val s2"><span data-k="b.HF.won" data-s="pending">Pending</span></div><div class="meta"><p><span class="k">Window</span>each video&#x27;s window</p><p><span class="k">As of</span>2026-12-01</p><p class="missing"><b>Missing</b>no tracked video is public yet</p></div></div></div></div></div></div></section><section id="alerts"><div class="sec-head"><div><h2>Funnel alerts</h2><p class="sec-sub">Broken-funnel rules (a step at zero, a step rate halved, views flat 48 hours, a live link not frozen). They also ride the daily funnel-health email.</p></div></div><div class="card"><ul class="alerts"><li data-k="alert.none">No broken step found today.</li></ul></div></section><section id="videos"><div class="sec-head"><div><h2>Each public video, the whole chain</h2><p class="sec-sub">YouTube to page to lead to call to customer. The red step loses the most people (counted only where 5 or more reached the step before).</p></div></div><article class="card vcard" id="v-a2p-approval-engine"><div class="vhead"><div><div class="vtitle">The Fastest Way to Get A2P Approved in GoHighLevel (My 5 Steps)</div><div class="vmeta">Smarter Flow, since publish, Tue Dec 1, 4:03 pm ET (day 1), YouTube id NQBqjSzpTDM</div><div class="verdict-l" data-k="v.a2p-approval-engine.verdict">Yes: 2 leads from 9 views in 1 day.</div></div><div class="spark"><svg viewBox="0 0 150 34" role="img" aria-label="views by day"><path d="M4 17 L146 17"/><circle cx="75" cy="17" r="2.6"/></svg><span>views by day, 1 read, last <b data-k="v.a2p-approval-engine.lastviews">9</b></span></div></div><div class="chain steps"><div class="step"><div class="step-name">Views </div><div class="step-in"><span data-k="v.a2p-approval-engine.views" data-s="ok">9</span></div></div><div class="step"><div class="step-name">Description link opens </div><div class="step-in"><span data-k="v.a2p-approval-engine.opens" data-s="ok">15</span></div><div class="conv">views to link opens: <span data-k="v.a2p-approval-engine.conv.opens">15 after 9 (different counters, no rate)</span></div></div><div class="step"><div class="step-name">Page visitors </div><div class="step-in"><span data-k="v.a2p-approval-engine.visitors" data-s="ok">17</span></div><div class="conv">link opens to page visitors: <span data-k="v.a2p-approval-engine.conv.visitors">17 after 15 (different counters, no rate)</span></div></div><div class="step is-c"><div class="step-name">Form touched </div><div class="step-in"><span data-k="v.a2p-approval-engine.touched" data-s="ok">2</span></div><div class="conv">visitors to form touched: <span data-k="v.a2p-approval-engine.conv.touched">11.8% (2 of 17)</span></div></div><div class="step"><div class="step-name">Opt-ins (leads) </div><div class="step-in"><span data-k="v.a2p-approval-engine.leads" data-s="ok">2</span></div><div class="conv">form touched to opt-ins: <span data-k="v.a2p-approval-engine.conv.leads">2 of 2 (THIN)</span></div></div><div class="step"><div class="step-name">Booked calls <span class="tag tag-zero"><b>ZERO</b></span></div><div class="step-in"><span data-k="v.a2p-approval-engine.booked" data-s="zero">0</span></div><div class="conv">opt-ins to booked calls: <span data-k="v.a2p-approval-engine.conv.booked">0 of 2 (THIN)</span></div></div><div class="step"><div class="step-name">Held calls <span class="tag tag-zero"><b>ZERO</b></span></div><div class="step-in"><span data-k="v.a2p-approval-engine.held" data-s="zero">0</span></div><div class="conv">booked to held calls: <span data-k="v.a2p-approval-engine.conv.held">Unknown (0 before it)</span></div></div><div class="step"><div class="step-name">Won (Stripe) <span class="tag tag-zero"><b>ZERO</b></span></div><div class="step-in"><span data-k="v.a2p-approval-engine.won" data-s="zero">0</span></div><div class="conv">held calls to won: <span data-k="v.a2p-approval-engine.conv.won">Unknown (0 before it)</span></div></div></div><p class="weak">Weakest step: <b data-k="v.a2p-approval-engine.weakest">visitors to form touched</b>, 11.8% (2 of 17), 15 people lost there.</p><div class="yt-row"><div class="mini p" title="YouTube Analytics sign-in for Smarter Flow (GRANT-STEPS.md), or a Studio CSV export in knowledge/yt/video-scorecard/exports/"><div class="l">Impressions</div><div class="v"><span data-k="v.a2p-approval-engine.impressions" data-s="pending">Pending</span></div></div><div class="mini p" title="YouTube Analytics sign-in for Smarter Flow (GRANT-STEPS.md), or a Studio CSV export in knowledge/yt/video-scorecard/exports/"><div class="l">Click rate</div><div class="v"><span data-k="v.a2p-approval-engine.ctr" data-s="pending">Pending</span></div></div><div class="mini p" title="YouTube Analytics sign-in for Smarter Flow (GRANT-STEPS.md), or a Studio CSV export in knowledge/yt/video-scorecard/exports/"><div class="l">Avg view duration</div><div class="v"><span data-k="v.a2p-approval-engine.avd" data-s="pending">Pending</span></div></div><div class="mini p" title="YouTube Analytics sign-in for Smarter Flow (GRANT-STEPS.md), or a Studio CSV export in knowledge/yt/video-scorecard/exports/"><div class="l">Avg percent viewed</div><div class="v"><span data-k="v.a2p-approval-engine.avd_pct" data-s="pending">Pending</span></div></div><div class="mini p" title="YouTube Analytics sign-in for Smarter Flow (GRANT-STEPS.md), or a Studio CSV export in knowledge/yt/video-scorecard/exports/"><div class="l">Still watching at 0:30</div><div class="v"><span data-k="v.a2p-approval-engine.ret30" data-s="pending">Pending</span></div></div><div class="mini p" title="YouTube Analytics sign-in for Smarter Flow (GRANT-STEPS.md), or a Studio CSV export in knowledge/yt/video-scorecard/exports/"><div class="l">Watch time</div><div class="v"><span data-k="v.a2p-approval-engine.watch_min" data-s="pending">Pending</span></div></div><div class="mini" title="YouTube public page (yt-dlp)"><div class="l">Likes</div><div class="v"><span data-k="v.a2p-approval-engine.likes" data-s="ok">2</span></div></div><div class="mini p" title="YouTube did not show a comment count (comments may be off or still processing)"><div class="l">Comments</div><div class="v"><span data-k="v.a2p-approval-engine.comments" data-s="pending">Pending</span></div></div><div class="mini p" title="YouTube Analytics sign-in for Smarter Flow (GRANT-STEPS.md), or a Studio CSV export in knowledge/yt/video-scorecard/exports/"><div class="l">Subscribers gained</div><div class="v"><span data-k="v.a2p-approval-engine.subs" data-s="pending">Pending</span></div></div><div class="mini" title="D1 lp_events demo, tool or kit events"><div class="l">Demo or tool use</div><div class="v"><span data-k="v.a2p-approval-engine.used" data-s="zero">0</span></div></div><div class="mini p" title="the Smarter Flow forms do not ask the role, so good leads are not knowable there"><div class="l">Good leads</div><div class="v"><span data-k="v.a2p-approval-engine.good" data-s="pending">Pending</span></div></div></div><ul class="notes" style="padding:0 18px 14px"><li>Booked, held and won read the 1 lead found in HighLevel with this video&#x27;s tag since publish.</li></ul></article><div class="card" style="margin-top:14px"><div class="card-h"><h3 class="card-t">Not on YouTube yet</h3></div><ul class="nl"><li><span>hvac-unsold-estimate-agent</span><span data-k="v.hvac-unsold-estimate-agent.status">editing</span></li><li><span>hvac-google-reviews-agent</span><span data-k="v.hvac-google-reviews-agent.status">edited</span></li><li><span>jn-claude-builds-funnel</span><span data-k="v.jn-claude-builds-funnel.status">planned</span></li><li><span>jn-funnels-outside-highlevel</span><span data-k="v.jn-funnels-outside-highlevel.status">edited</span></li><li><span>hvac-missed-calls-agent</span><span data-k="v.hvac-missed-calls-agent.status">planned</span></li><li><span>hvac-ai-voice-agent</span><span data-k="v.hvac-ai-voice-agent.status">planned</span></li></ul></div></section><section id="links"><div class="sec-head"><div><h2>Every link</h2><p class="sec-sub">Last 30 days, bots and test walks left out. HVAC short link opens have no source (that host keeps no redirect log).</p></div></div><div class="card scroll"><table class="tbl"><thead><tr><th>Link</th><th>Video</th><th>Frozen</th><th class="r">Opens</th><th class="r">Visitors</th><th class="r">Form touched</th><th class="r">Opt-ins</th><th class="r">Opt-in rate</th></tr></thead><tbody><tr><th>get.hvacfoundry.com/call</th><td>hvac-foundry-channel</td><td>no</td><td class="r" data-k="l.0.opens">no source</td><td class="r" data-k="l.0.visitors">0</td><td class="r" data-k="l.0.started">0</td><td class="r" data-k="l.0.optins">0</td><td class="r" data-k="l.0.rate">Unknown (0 before it)</td></tr><tr><th>get.hvacfoundry.com/1/call</th><td>hvac-unsold-estimate-agent</td><td>no</td><td class="r" data-k="l.1.opens">no source</td><td class="r" data-k="l.1.visitors">0</td><td class="r" data-k="l.1.started">0</td><td class="r" data-k="l.1.optins">0</td><td class="r" data-k="l.1.rate">Unknown (0 before it)</td></tr><tr><th>get.hvacfoundry.com/2/call</th><td>hvac-google-reviews-agent</td><td>yes</td><td class="r" data-k="l.2.opens">no source</td><td class="r" data-k="l.2.visitors">2</td><td class="r" data-k="l.2.started">0</td><td class="r" data-k="l.2.optins">0</td><td class="r" data-k="l.2.rate">0 of 2 (THIN)</td></tr><tr><th>get.hvacfoundry.com/3/call</th><td>hvac-missed-calls-agent</td><td>no</td><td class="r" data-k="l.3.opens">no source</td><td class="r" data-k="l.3.visitors">0</td><td class="r" data-k="l.3.started">0</td><td class="r" data-k="l.3.optins">0</td><td class="r" data-k="l.3.rate">Unknown (0 before it)</td></tr><tr><th>get.hvacfoundry.com/youtube/1-unsold-estimates</th><td>hvac-unsold-estimate-agent</td><td>no</td><td class="r" data-k="l.4.opens">no source</td><td class="r" data-k="l.4.visitors">0</td><td class="r" data-k="l.4.started">0</td><td class="r" data-k="l.4.optins">0</td><td class="r" data-k="l.4.rate"></td></tr><tr><th>get.hvacfoundry.com/estimates/prompt/</th><td>hvac-unsold-estimate-agent</td><td>no</td><td class="r" data-k="l.5.opens">no source</td><td class="r" data-k="l.5.visitors">0</td><td class="r" data-k="l.5.started">0</td><td class="r" data-k="l.5.optins">0</td><td class="r" data-k="l.5.rate"></td></tr><tr><th>get.hvacfoundry.com/youtube/2-google-reviews</th><td>hvac-google-reviews-agent</td><td>no</td><td class="r" data-k="l.6.opens">no source</td><td class="r" data-k="l.6.visitors">0</td><td class="r" data-k="l.6.started">0</td><td class="r" data-k="l.6.optins">0</td><td class="r" data-k="l.6.rate"></td></tr><tr><th>get.hvacfoundry.com/2/slides</th><td>hvac-google-reviews-agent</td><td>yes</td><td class="r" data-k="l.7.opens">no source</td><td class="r" data-k="l.7.visitors">2</td><td class="r" data-k="l.7.started">0</td><td class="r" data-k="l.7.optins">0</td><td class="r" data-k="l.7.rate">0 of 2 (THIN)</td></tr><tr><th>get.hvacfoundry.com/youtube/2-google-reviews/prompt/</th><td>hvac-google-reviews-agent</td><td>no</td><td class="r" data-k="l.8.opens">no source</td><td class="r" data-k="l.8.visitors">2</td><td class="r" data-k="l.8.started">0</td><td class="r" data-k="l.8.optins">0</td><td class="r" data-k="l.8.rate">0 of 2 (THIN)</td></tr><tr><th>get.hvacfoundry.com/3</th><td>hvac-missed-calls-agent</td><td>no</td><td class="r" data-k="l.9.opens">no source</td><td class="r" data-k="l.9.visitors">2</td><td class="r" data-k="l.9.started">0</td><td class="r" data-k="l.9.optins">0</td><td class="r" data-k="l.9.rate"></td></tr><tr><th>get.gosmarterflow.com/a2p</th><td>a2p-approval-engine</td><td>no</td><td class="r" data-k="l.10.opens">0</td><td class="r" data-k="l.10.visitors">3</td><td class="r" data-k="l.10.started">0</td><td class="r" data-k="l.10.optins">0</td><td class="r" data-k="l.10.rate">0 of 3 (THIN)</td></tr><tr><th>get.gosmarterflow.com/a2p/slides</th><td>a2p-approval-engine</td><td>yes</td><td class="r" data-k="l.11.opens">9</td><td class="r" data-k="l.11.visitors">11</td><td class="r" data-k="l.11.started">3</td><td class="r" data-k="l.11.optins">1</td><td class="r" data-k="l.11.rate">9.1% (1 of 11)</td></tr><tr><th>get.gosmarterflow.com/a2p/agent</th><td>a2p-approval-engine</td><td>yes</td><td class="r" data-k="l.12.opens">8</td><td class="r" data-k="l.12.visitors">9</td><td class="r" data-k="l.12.started">0</td><td class="r" data-k="l.12.optins">0</td><td class="r" data-k="l.12.rate">0% (0 of 9)</td></tr><tr><th>get.gosmarterflow.com/a2p/call</th><td>a2p-approval-engine</td><td>yes</td><td class="r" data-k="l.13.opens">6</td><td class="r" data-k="l.13.visitors">6</td><td class="r" data-k="l.13.started">0</td><td class="r" data-k="l.13.optins">0</td><td class="r" data-k="l.13.rate">0% (0 of 6)</td></tr><tr><th>get.hvacfoundry.com/stuck</th><td>hvac-unsold-estimate-agent, hvac-google-reviews-agent, hvac-foundry-channel</td><td>no</td><td class="r" data-k="l.14.opens">no source</td><td class="r" data-k="l.14.visitors">no source</td><td class="r" data-k="l.14.started">no source</td><td class="r" data-k="l.14.optins">no source</td><td class="r" data-k="l.14.rate"></td></tr><tr><th>get.hvacfoundry.com/1/stuck</th><td>hvac-unsold-estimate-agent, hvac-google-reviews-agent, hvac-foundry-channel</td><td>no</td><td class="r" data-k="l.15.opens">no source</td><td class="r" data-k="l.15.visitors">no source</td><td class="r" data-k="l.15.started">no source</td><td class="r" data-k="l.15.optins">no source</td><td class="r" data-k="l.15.rate"></td></tr><tr><th>get.hvacfoundry.com/2/stuck</th><td>hvac-google-reviews-agent</td><td>yes</td><td class="r" data-k="l.16.opens">no source</td><td class="r" data-k="l.16.visitors">no source</td><td class="r" data-k="l.16.started">no source</td><td class="r" data-k="l.16.optins">no source</td><td class="r" data-k="l.16.rate"></td></tr></tbody></table></div></section><section id="multi"><div class="sec-head"><div><h2>Leads across videos</h2></div></div><div class="card card-pad"><p data-k="multi.line">1 lead in HighLevel carry a video tag; 1 on 1 video.</p><ul class="notes"><li>Per lead: how many of our video funnels one person opted in on (HighLevel video tags on the contact; HVAC also by email across video pages).</li><li>Per video: link opens, page visitors and leads it sent (short link and page tags carry the video).</li></ul></div></section><section id="pending"><div class="sec-head"><div><h2>What we cannot see yet</h2><p class="sec-sub">Each line names the one input that turns it on. The analytics sign-in comes first.</p></div></div><div class="card"><ul class="pend"><li><span class="first">Jonny the Nomad channel: impressions, click rate, watch time, average view duration, percent viewed, share still watching at 0:30, subscribers gained per video</span><span class="m">Missing: one read-only YouTube sign-in for the Jonny the Nomad channel (GRANT-STEPS.md; the three YouTube APIs switched on first)</span></li><li><span class="first">HVAC Foundry channel: impressions, click rate, watch time, average view duration, percent viewed, share still watching at 0:30, subscribers gained per video</span><span class="m">Missing: one read-only YouTube sign-in for the HVAC Foundry channel (GRANT-STEPS.md; the three YouTube APIs switched on first)</span></li><li><span class="">a2p-approval-engine: comments</span><span class="m">Missing: YouTube did not show a comment count (comments may be off or still processing)</span></li><li><span class="">a2p-approval-engine: good leads</span><span class="m">Missing: the Smarter Flow forms do not ask the role, so good leads are not knowable there</span></li><li><span class="">Which of our videos one viewer watched, and how many</span><span class="m">Missing: YouTube never gives per-viewer data; only channel totals with the analytics sign-in (returning vs new viewers, end screen clicks, suggested from our own videos)</span></li><li><span class="">Returning viewers and end screen clicks per channel</span><span class="m">Missing: the analytics sign-in per channel (GRANT-STEPS.md)</span></li></ul></div></section><section id="fresh"><div class="sec-head"><div><h2>Data freshness</h2><p class="sec-sub">Rebuilt every morning (zero token). A source that fails keeps its last good numbers, marked STALE.</p></div></div><div class="card"><ul class="nl"><li><span>Public YouTube numbers (yt-dlp, no login)</span><span data-k="src.0">ok, Tue Dec 1, 5:47 pm ET</span></li><li><span>YouTube Analytics (private, read-only sign-in) and Studio exports</span><span data-k="src.1">ok, Tue Dec 1, 5:47 pm ET</span></li><li><span>Funnel pages (D1 lp_events, hf_leads)</span><span data-k="src.2">ok, Tue Dec 1, 5:48 pm ET</span></li><li><span>HighLevel appointments and Stripe wins</span><span data-k="src.3">ok, Tue Dec 1, 5:48 pm ET</span></li><li><span>Leads across videos</span><span data-k="src.4">ok, Tue Dec 1, 5:48 pm ET</span></li></ul></div></section></main><div class="wrap"><footer><div class="foot"><div><h4>About this page</h4><p>Every number comes from a script; the page does no math. Definitions: <code>yt-data/DEFINITIONS.md</code>.</p><p>Counts only: no names, no emails, no money on this page.</p></div><div><h4>The displays</h4><dl class="six"><dt>THIN</dt><dd>under 5 people: a fraction, not a finding</dd><dt>ZERO</dt><dd>a counted zero</dd><dt>UNKNOWN</dt><dd>nothing to count, or zero before it</dd><dt>STALE</dt><dd>last good value, the source failed today</dd><dt>PENDING</dt><dd>an input does not exist yet; the line names it</dd></dl></div></div></footer></div></body></html>
