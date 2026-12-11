@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Preview: free slide deck, the A2P video | Smarter Flow</title>
+<link rel="stylesheet" href="../sf-next.css">
+<link rel="stylesheet" href="../preview.css">
+</head>
+<body class="sf">
+<div class="pv-strip"><b>Opt-in page</b><span>Preview. Not live. Nothing you type is sent.</span><a href="../../">All previews</a></div>
+<div class="hwrap">
+  <div class="hhead"><span class="sf-lockup" aria-label="Smarter Flow"><span class="sf-word"><b>Smarter</b><i>Flow</i></span></span><div class="hpill">&#9733; Top-3 most-reviewed on the HighLevel Directory</div></div>
+<main>
+  <div class="top">
+    <span class="eyebrow">Free &middot; From the video &middot; Instant access</span>
+    <h1>Get the exact <em>A2P&nbsp;slide&nbsp;deck</em> from the video.</h1>
+    <p class="sub">All 45 slides and all 9 AI prompts, ready to copy and paste.</p>
+    <div class="trustmini"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Rated <b>5/5</b> across <b>65+ reviews</b> on the official HighLevel Directory</div>
+  </div>
+  <div class="offer">
+    <div class="asset">
+      <div class="stage">
+  <div class="lm" id="lm" role="img" aria-label="Three slides of the free A2P slide deck">
+    <span class="free">FREE</span>
+    <img class="a" src="img/deck-2.jpg" alt="" width="1440" height="810">
+    <img class="b" src="img/deck-3.jpg" alt="" width="1440" height="810">
+    <img class="c" src="img/deck-1.jpg" alt="" width="1440" height="810">
+  </div>
+  <div class="chips"><span>45 slides</span><span>9 AI prompts</span><span>PDF included</span></div>
+      </div>
+    </div>
+    <section class="convo" id="get">
+      <div class="ctop"><div class="stepl">Instant access</div></div>
+      <div class="q">Open your free slide deck</div>
+    <form id="slidesform" class="qualify" novalidate>
+      <div class="field">
+        <label for="f-first" id="l-name">What's your name?</label>
+        <div class="namerow">
+          <input id="f-first" name="first_name" type="text" placeholder="First name" aria-label="First name" autocomplete="given-name" maxlength="60" required>
+          <input id="f-last" name="last_name" type="text" placeholder="Last name" aria-label="Last name" autocomplete="family-name" maxlength="60" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" placeholder="alex@business.com" inputmode="email" autocomplete="email" maxlength="120" required>
+      </div>
+      <div class="field">
+        <label for="f-phone" id="l-phone">Phone</label>
+        <input id="f-phone" name="phone" type="text" placeholder="(555) 012-3456" inputmode="tel" autocomplete="tel" maxlength="32" required>
+        <p class="small">No texts and no calls from this form. Outside the US and Canada, start with your country code.</p>
+      </div>
+      <p class="status" id="fstatus" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn cbtn" id="submit">Show me the free slide deck &#8594;<small>Free &middot; opens on the next page</small></button>
+      <p class="pv-note" id="pvdone" hidden><b>Preview only</b>Nothing was sent. On the live page the slide deck opens now. <a href="../delivery/">See a delivery page in the new look</a></p>
+      <p class="fine" id="consent">We may email you about A2P. Unsubscribe any time.</p>
+    </form>
+    </section>
+    <ul class="ticks" id="inside">
+    <li>Every AI prompt from the video, one click to copy</li>
+    <li>The exact business details A2P asks for</li>
+    <li>HighLevel&#x27;s sample privacy policy and terms</li>
+    </ul>
+  </div>
+</main>
+  <footer class="footer">
+    <span class="sf-lockup" aria-label="Smarter Flow"><span class="sf-word"><b>Smarter</b><i>Flow</i></span></span>
+    HighLevel Certified &middot; <a href="#" data-pv>Privacy notice</a><br>
+    Questions? Email jonathan@gosmarterflow.com<br>
+    &copy; 2026 Smarter Flow &middot; All rights reserved
+  </footer>
+</div>
+<script src="../logo.js"></script>
+<script>
+/* The opt-in form of the preview: the live checks, and nothing is sent. */
+(function(){
+  var f=document.getElementById('slidesform'), st=document.getElementById('fstatus'), btn=document.getElementById('submit');
+  var EMAIL=/^[^\s@<>"',;:()[\]\\]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24}$/i;
+  var MSG={first_name:'Type your first name (letters only).',last_name:'Type your last name (letters only).',email:'That email looks off. Check it and try again.',phone:'Type your phone number, with the country code outside the US and Canada.'};
+  function need(form, box0, msg, el, before){
+    [].forEach.call(form.querySelectorAll('[aria-invalid]'),function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});
+    var box=el&&el.closest?el.closest('.field'):null;
+    if(box) box.appendChild(box0); else form.insertBefore(box0,before);
+    box0.textContent=msg; box0.className='status show';
+    if(el){ el.setAttribute('aria-invalid','true'); el.setAttribute('aria-describedby',box0.id); try{el.focus({preventScroll:true});}catch(e){el.focus();} }
+    try{ (box||box0).scrollIntoView({block:'center'}); }catch(e){}
+    return false;
+  }
+  function checkContact(f){
+    var a={first_name:f.elements.first_name.value.trim(), last_name:f.elements.last_name.value.trim(), email:f.elements.email.value.trim(), phone:f.elements.phone.value.trim()};
+    var n=a.phone.replace(/\D/g,'').length;
+    if(!a.first_name||/www\.|@|:\/\//i.test(a.first_name)) return ['first_name',f.elements.first_name];
+    if(!a.last_name||/www\.|@|:\/\//i.test(a.last_name)) return ['last_name',f.elements.last_name];
+    if(!EMAIL.test(a.email)) return ['email',f.elements.email];
+    if(!/^\+?[0-9 ().-]{7,24}$/.test(a.phone)||n<7||n>15) return ['phone',f.elements.phone];
+    return null;
+  }
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=checkContact(f); if(bad) return need(f,st,MSG[bad[0]],bad[1],btn);
+    st.className='status'; f.insertBefore(st,btn);
+    document.getElementById('pvdone').hidden=false;
+  });
+  [].forEach.call(document.querySelectorAll('a[data-pv]'),function(a){ a.addEventListener('click',function(e){ e.preventDefault(); }); });
+})();
+</script>
+</body>
+</html>

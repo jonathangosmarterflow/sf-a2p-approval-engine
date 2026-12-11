@@ -1,0 +1,390 @@
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap");
+/* sf-next.css: THE SMARTER FLOW FUNNEL LOOK AFTER THE SWITCH (PREVIEW, STAGED 2026-12-11, NOT IN FORCE).
+   The drop-in replacement for sf.css: same class names, the new look. Near-black, white type, one blue,
+   Hanken Grotesk, the header with the lockup and no menu, the mono kicker with its short blue rule, the dark
+   question card with its step label and progress bar, ONE solid blue pill button with dark text, the centred footer.
+   Works two ways:
+     1. loaded AFTER the old style.css in place of sf.css (a page built before the switch flips from this file), or
+     2. loaded alone (the preview pages do this).
+   Tokens = our source file (role names + the old names as aliases). Never a new
+   colour here. Body class "sf" = an opt-in, call or estimate page. Body class "sfp" = a page after the form.
+   Nothing is tied to scroll. Parts: 1 tokens, 2 base, 3 header, 4 the top, 5 the offer and the stage, 6 the card,
+   7 the button, 8 small parts, 9 footer, 10 pages after the form (sfp), 11 the estimate funnel's own parts. */
+
+/* ---------- 1. tokens ---------- */
+:root{
+  --sf-bg:#0A0B0D; --sf-surface:#121418; --sf-surface-2:#1A1D23; --sf-line:#262A32;
+  --sf-text:#FFFFFF; --sf-muted:#A9AFB9;
+  --sf-accent:#3B9DFF;
+  --sf-cta:#3B9DFF; --sf-cta-text:#04111F; --sf-cta-hover:#62B1FF;
+  --sf-warm:#FF8A3D;
+  --sf-font:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --sf-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --sf-radius:12px; --sf-radius-lg:16px; --sf-radius-pill:999px;
+  --sf-shadow:0 40px 90px -50px rgba(0,0,0,.9);
+  /* two helpers built from the tokens above (no new colour): the field edge and the soft body white */
+  --sf-edge:#333A45; --sf-soft:#DCE1E8;
+  /* legacy names: aliases for pages built before the switch, never for new work */
+  --vio:var(--sf-accent); --ind:var(--sf-accent); --pk:var(--sf-accent); --pk-soft:var(--sf-accent);
+  --ink:var(--sf-text); --muted:var(--sf-muted); --muted2:var(--sf-muted);
+  --bg:var(--sf-bg); --bg-soft:var(--sf-surface); --soft:var(--sf-surface); --line:var(--sf-line);
+  --ground:linear-gradient(var(--sf-bg),var(--sf-bg));
+  --grad:linear-gradient(var(--sf-cta),var(--sf-cta));
+  --head:var(--sf-font); --body:var(--sf-font);
+  --stage:linear-gradient(var(--sf-surface),var(--sf-surface)); --on-dark:var(--sf-text); --on-dark-muted:var(--sf-muted);
+  --ok:var(--sf-accent); --pk-bright:var(--sf-accent); --edge:var(--sf-edge);
+  color-scheme:dark;
+}
+
+/* ---------- 2. base ---------- */
+html{-webkit-text-size-adjust:100%}
+body.sf,body.sfp{margin:0;background:var(--sf-bg);background-image:none;color:var(--sf-text);font-family:var(--sf-font);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;position:relative}
+.sf *,.sfp *{box-sizing:border-box}
+.sf :where(h1,h2,h3,p,ul,ol,fieldset,legend,figure,pre),.sfp :where(h1,h2,h3,p,ul,ol,fieldset,legend,figure,pre){margin:0;padding:0}
+.sf :where(fieldset),.sfp :where(fieldset){border:0;min-width:0}
+.sf a,.sfp a{color:inherit}
+.sf :focus-visible,.sfp :focus-visible{outline:2px solid var(--sf-accent);outline-offset:3px}
+.sf [hidden],.sfp [hidden]{display:none!important}
+.sf h1,.sf h2,.sf h3,.sfp h1,.sfp h2,.sfp h3{font-family:var(--sf-font);font-weight:600;letter-spacing:-.03em;text-wrap:balance;color:var(--sf-text)}
+/* the old still wash and its two violet glows are gone: the page is flat near-black */
+.sf .bgfx{display:none}
+
+/* ---------- 3. header: the lockup, never a link, no menu ---------- */
+.sf .hwrap{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:0 40px}
+.sf .hhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0 0}
+.sf-lockup{display:inline-flex;align-items:center;gap:.36em;color:var(--sf-text);font-family:var(--sf-font);font-size:20px}
+.sf-icon{width:1.5em;height:1.5em;flex:none}
+.sf-word{display:inline-flex;gap:.26em;letter-spacing:-.02em;font-size:1em;line-height:1}
+.sf-word b{font-weight:700}.sf-word i{font-weight:400;font-style:normal}
+/* a page that still carries the old wordmark markup (Smarter<b>Flow</b>): the two words flip to the new weights
+   and one colour from this file alone. The icon needs the lockup markup above (or logo.js). */
+.sf .wordmark,.sfp .wordmark{display:inline-flex;align-items:center;gap:.26em;min-height:0;font-family:var(--sf-font);font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1;color:var(--sf-text);text-decoration:none;cursor:default}
+.sf .wordmark b,.sfp .wordmark b{font-weight:400;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;-webkit-text-fill-color:currentColor}
+.sf .hpill{font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-muted);white-space:nowrap;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+
+/* ---------- 4. the top: kicker, headline with the blue words, one line, the star line ---------- */
+.sf .top{text-align:center;max-width:900px;margin:40px auto 0}
+.sf .eyebrow,.sfp .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--sf-mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-muted);margin:0 0 16px;padding:0;border:0;border-radius:0;background:none}
+.sf .eyebrow::before,.sfp .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--sf-accent);flex:none}
+.sf h1{font-size:clamp(34px,3.4vw,46px);line-height:1.05;margin:0}
+.sf h1 em,.sfp h1 em{font-style:normal;color:var(--sf-accent);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor}
+.sf .sub{color:var(--sf-muted);font-size:19px;line-height:1.5;margin:16px auto 0;max-width:640px}
+.sf .trustmini{display:block;font-size:14.5px;line-height:1.6;color:var(--sf-muted);font-weight:500;margin:16px auto 0;max-width:680px;text-align:center;text-wrap:balance}
+.sf .trustmini .stars{color:var(--sf-text);font-size:13px;letter-spacing:3px;margin-right:8px;white-space:nowrap}
+.sf .trustmini b{color:var(--sf-text);font-weight:600}
+
+/* ---------- 5. the offer: what you get on the left, the card on the right, one screen on a desktop ---------- */
+.sf .offer{display:grid;grid-template-columns:1fr;gap:18px;max-width:1100px;margin:30px auto 0;text-align:left}
+.sf .offer.one{max-width:560px}
+/* the picture of the real thing: three real slides, fanned, on a dark stage with one soft blue glow */
+.sf .stage{position:relative;isolation:isolate;overflow:hidden;padding:26px 22px 18px;border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg);background:radial-gradient(120% 90% at 50% 0%,rgba(59,157,255,.16),transparent 62%),var(--sf-surface);box-shadow:none}
+.sf .stage::before,.sf .stage::after{content:none}
+.sf .lm{position:relative;width:100%;max-width:460px;margin:0 auto 6px;aspect-ratio:16/10.4}
+.sf .lm img{position:absolute;display:block;width:70%;height:auto;border-radius:10px;border:1px solid #2F3540;box-shadow:0 26px 60px -22px rgba(0,0,0,.95);background:var(--sf-bg);opacity:1}
+.sf .lm .a{left:0;top:10%;width:70%;transform:rotate(-5deg)}
+.sf .lm .b{right:0;top:6%;width:70%;transform:rotate(4.5deg)}
+.sf .lm .c{left:15%;top:17%;width:70%;transform:none;border-color:#3A4250;z-index:2}
+.sf .lm .free{position:absolute;z-index:3;right:4%;top:0;font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--sf-cta-text);background:var(--sf-accent);border-radius:var(--sf-radius-pill);padding:6px 12px;box-shadow:none;transform:none}
+.sf .stage .chips{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;position:relative}
+.sf .stage .chips span{font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-text);border:1px solid #3A404B;border-radius:var(--sf-radius-pill);padding:5px 11px;background:rgba(10,11,13,.6)}
+.sf .asset .shot{margin:0;border-radius:var(--sf-radius-lg);box-shadow:none}
+/* what is inside: two to four short lines */
+.sf .ticks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:9px;max-width:560px}
+.sf .ticks li{position:relative;padding-left:28px;margin:0;font-size:16px;font-weight:400;line-height:1.45;color:var(--sf-soft)}
+.sf .ticks li::before{content:"";position:absolute;left:2px;top:.36em;width:13px;height:7px;border-radius:0;background:none;border-left:2px solid var(--sf-accent);border-bottom:2px solid var(--sf-accent);transform:rotate(-45deg)}
+.sf .ticks li::after{content:none}
+
+/* ---------- 6. the question card ---------- */
+.sf .convo{position:relative;background:var(--sf-surface);border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg);padding:26px;box-shadow:var(--sf-shadow);text-align:left}
+.sf .ctop{display:flex;align-items:center;justify-content:flex-start;gap:14px;margin:0 0 12px}
+.sf .stepl{font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-accent);white-space:nowrap}
+.sf .pbar{flex:1;max-width:none;height:4px;border-radius:2px;overflow:hidden;margin-left:0;background:var(--sf-surface-2)}
+.sf .pbar i{display:block;height:100%;width:33%;border-radius:2px;background:var(--sf-accent);transition:width .2s}
+.sf .q{font-family:var(--sf-font);font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 16px;color:var(--sf-text)}
+.sf .convo .qualify{margin:0;display:block}
+.sf .convo .field{display:block;margin:0 0 14px;border:0;padding:0;min-width:0}
+.sf .convo label,.sf .convo legend{display:block;font-family:var(--sf-font);font-size:14px;font-weight:600;line-height:1.35;margin:0 0 6px;padding:0;color:var(--sf-text)}
+.sf .convo input[type=text],.sf .convo input[type=email],.sf .convo input[type=tel],.sf .convo input[type=date],.sf .convo input:not([type]),.sf .convo select,.sf .convo textarea{width:100%;min-height:0;font:500 17px/1.25 var(--sf-font);color:var(--sf-text);background:var(--sf-surface-2);border:1px solid var(--sf-edge);border-radius:var(--sf-radius);padding:14px 15px;outline:none;box-shadow:none;transition:border-color .15s,box-shadow .15s}
+.sf .convo textarea{font-size:16px;line-height:1.45;font-weight:400;resize:vertical}
+.sf .convo select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:linear-gradient(45deg,transparent 50%,var(--sf-muted) 50%),linear-gradient(135deg,var(--sf-muted) 50%,transparent 50%);background-position:calc(100% - 22px) 55%,calc(100% - 16px) 55%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.sf .convo input::placeholder,.sf .convo textarea::placeholder{color:#5A626E;font-weight:400}
+.sf .convo input:focus,.sf .convo select:focus,.sf .convo textarea:focus{outline:none;border-color:var(--sf-accent);background-color:var(--sf-surface-2);box-shadow:0 0 0 4px rgba(59,157,255,.18)}
+.sf .convo [aria-invalid=true],.sf .convo .bad{border-color:var(--sf-warm)!important;outline:none}
+.sf .convo .soft{border-color:#8A6A4F!important}
+.sf .convo .namerow,.sf .convo .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sf .convo .namerow input{min-width:0}
+.sf .convo .small{font-size:13px;line-height:1.45;color:var(--sf-muted);margin:6px 0 0}
+.sf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sf .status{display:none;font-size:14px;line-height:1.4;color:var(--sf-warm);margin:6px 0 0;padding:0;border:0;border-radius:0;background:none}
+.sf .status.show{display:block}
+.sf .status.ok{color:var(--sf-accent)}
+.sf .convo .pair,.sf .convo .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;clear:both}
+.sf .convo label.choice{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;line-height:1.3;margin:0;min-height:0;padding:12px 14px;border:1px solid var(--sf-edge);border-radius:var(--sf-radius);background:var(--sf-surface-2);color:var(--sf-text);cursor:pointer;box-shadow:none;transition:border-color .15s}
+.sf .convo label.choice:hover{border-color:#566070}
+.sf .convo label.choice:has(input:checked){border-color:var(--sf-accent);background:rgba(59,157,255,.08);box-shadow:none}
+.sf .convo label.choice input{accent-color:var(--sf-accent);width:17px;height:17px;margin:0;flex:none}
+.sf .convo fieldset.gate{background:none;border:0;border-radius:0;padding:0;margin:16px 0 0}
+.sf .convo .gate legend{float:none;width:auto;font-family:var(--sf-font);font-size:15px;font-weight:600;line-height:1.35;margin:0 0 8px}
+.sf [data-step]{display:none}
+.sf [data-step].on{display:block}
+.sf .lead-in{color:var(--sf-muted);font-size:16px;font-weight:400;margin:-8px 0 16px}
+.sf .result p{color:var(--sf-muted);margin:0 0 6px}
+.sf .result p strong{color:var(--sf-text);font-weight:600}
+.sf .okline{font-size:15px;font-weight:500;color:var(--sf-text);background:var(--sf-surface-2);border:1px solid var(--sf-line);border-radius:var(--sf-radius);padding:12px 14px;margin:0 0 14px}
+
+/* ---------- 7. ONE solid button: a flat blue pill, dark text, an arrow, a small second line inside ---------- */
+.sf .cbtn,.sf .btn.cbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:0;margin:18px 0 0;padding:17px 24px;border:0;border-radius:var(--sf-radius-pill);background:var(--sf-cta);color:var(--sf-cta-text);font:700 19px/1.15 var(--sf-font);letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 14px 40px -16px rgba(59,157,255,.65);transition:background .15s;transform:none}
+.sf .cbtn:hover,.sf .btn.cbtn:hover,.sf .cbtn.is-hover{background:var(--sf-cta-hover);transform:none;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 14px 40px -16px rgba(59,157,255,.65)}
+.sf .cbtn[disabled]{opacity:.75;cursor:default}
+.sf .cbtn small,.sf .btn.cbtn small{display:block;margin:0;font:500 12.5px/1 var(--sf-font);letter-spacing:.01em;opacity:.78}
+/* the second button, when a page has one: solid, never see-through */
+.sf .cbtn.alt,.sf .btn.cbtn.alt{background:#E9EEF5;color:var(--sf-cta-text);box-shadow:none;font-size:17px;padding:15px 22px;margin-top:10px}
+.sf .cbtn.alt:hover,.sf .btn.cbtn.alt:hover{background:#FFFFFF}
+.sf .result .btn.cbtn{margin-top:14px}
+
+/* ---------- 8. small parts ---------- */
+.sf .fine{font-size:13px;line-height:1.5;text-align:center;margin:12px 0 0;color:var(--sf-muted)}
+.sf .fine b,.sf .fine strong{color:var(--sf-text);font-weight:600}
+.sf .fine a{color:var(--sf-text);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sf-accent)}
+.sf .also{text-align:center;max-width:520px;margin:34px auto 0}
+.sf .also h2{font-size:22px;letter-spacing:-.02em;margin:0 0 6px}
+.sf .also p{color:var(--sf-muted);margin:0 0 4px}
+/* a plain second action: words with an arrow, never a second button */
+.sf .arrow{display:inline-flex;align-items:baseline;gap:8px;font-size:16px;font-weight:600;color:var(--sf-text);text-decoration:none}
+.sf .arrow::after{content:"\2192";color:var(--sf-accent);transition:transform .15s}
+.sf .arrow:hover::after{transform:translateX(3px)}
+.sf .arrow small{font-size:13.5px;font-weight:400;color:var(--sf-muted)}
+
+/* ---------- 9. footer: the lockup, the certified line, the privacy notice (once, here), the copyright line ---------- */
+.sf .footer{position:relative;z-index:1;border-top:1px solid var(--sf-line);margin-top:64px;padding:26px 16px 32px;text-align:center;color:var(--sf-muted);font-size:13px;line-height:1.7}
+.sf .footer .sf-lockup{font-size:15px;display:flex;justify-content:center;margin:0 0 10px}
+.sf .footer .wordmark{font-size:15px;display:flex;justify-content:center;margin:0 0 10px}
+.sf .footer a{color:var(--sf-muted);text-decoration:underline;text-underline-offset:2px}
+.sf .footer a:hover{color:var(--sf-text)}
+
+/* ---------- 10. the pages after the form (thank you, the kit, the deck): body class "sfp" ---------- */
+.sfp .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+.sfp nav.top{border:0;background:transparent}
+.sfp nav.top .wrap{max-width:1180px;padding:26px 40px 0}
+.sfp nav.top .sf-lockup,.sfp nav.top .wordmark{font-size:20px}
+.sfp header.hero{padding:44px 0 10px;text-align:center}
+.sfp header.hero .eyebrow{justify-content:center}
+.sfp h1{font-size:clamp(32px,3.4vw,44px);line-height:1.06;margin:0 0 14px}
+.sfp h2{font-size:23px;letter-spacing:-.02em;line-height:1.2;margin:0 0 10px}
+.sfp .sub{color:var(--sf-muted);font-size:19px;line-height:1.5;margin:0 auto 22px;max-width:600px}
+.sfp .small{font-size:14px;color:var(--sf-muted)}
+.sfp .card{background:var(--sf-surface);border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg);padding:26px;margin:0 0 18px;box-shadow:none}
+.sfp .card.primary{border-color:var(--sf-edge)}
+.sfp .card p{color:var(--sf-muted)}
+.sfp .card p + .btn{margin-top:16px}
+.sfp .lanetag,.sfp .kitgroup,.sfp .card .lanetag{font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-accent);margin:0 0 8px}
+.sfp .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:0;padding:17px 24px;border:0;border-radius:var(--sf-radius-pill);background:var(--sf-cta);color:var(--sf-cta-text);font:700 18px/1.15 var(--sf-font);letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 14px 40px -16px rgba(59,157,255,.65);transition:background .15s}
+.sfp .btn:hover{background:var(--sf-cta-hover)}
+.sfp .btn:active{transform:none}
+/* the second button: solid, never see-through (the old page drew it as an outline) */
+.sfp .btn.ghost,.sfp .btn.alt{background:#E9EEF5;color:var(--sf-cta-text);border:0;box-shadow:none;font-size:17px}
+.sfp .btn.ghost:hover,.sfp .btn.alt:hover{background:#FFFFFF}
+.sfp .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:18px auto 14px;max-width:620px}
+.sfp .btnrow .btn{flex:1 1 240px;width:auto}
+.sfp .steps3{margin:0 0 18px;padding-left:22px;text-align:left;color:var(--sf-soft)}
+.sfp .steps3 li{margin:6px 0}
+.sfp .steps3 strong{color:var(--sf-text);font-weight:600}
+.sfp .promptbox,.sfp .copybox,.sfp pre.copyblock{background:var(--sf-bg);border:1px solid var(--sf-line);border-radius:var(--sf-radius);padding:18px;max-height:460px;overflow:auto;text-align:left}
+.sfp .promptbox pre,.sfp .doc pre{margin:0;white-space:pre-wrap;font:400 15px/1.6 var(--sf-font);color:var(--sf-soft)}
+.sfp .doc{background:var(--sf-surface);border:1px solid var(--sf-line);box-shadow:none}
+.sfp .doc .dh{font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--sf-accent)}
+.sfp .doc:after{background:linear-gradient(rgba(18,20,24,0),var(--sf-surface))}
+.sfp .copied,.sfp #copied{color:var(--sf-accent);font-weight:600}
+.sfp .callnote{margin-top:16px;text-align:center}
+.sfp footer.bottom{border-top:1px solid var(--sf-line);margin-top:46px;padding:24px 0 32px;text-align:center;font-size:13px;line-height:1.7;color:var(--sf-muted)}
+.sfp footer.bottom p{margin:0 0 4px}
+.sfp footer.bottom a{color:var(--sf-muted);text-decoration:underline;text-underline-offset:2px;padding:0;margin:0;display:inline}
+.sfp footer.bottom .sf-lockup{font-size:15px;display:flex;justify-content:center;margin:0 0 10px}
+
+/* ---------- 11. the estimate funnel's own parts (its page carries these inline today) ---------- */
+/* the form's option buttons */
+.sf .convo .chips{display:flex;flex-direction:column;gap:8px}
+.sf .convo .chips.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sf .convo .chip{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:500 16px/1.3 var(--sf-font);color:var(--sf-text);padding:13px 15px;border:1px solid var(--sf-edge);border-radius:var(--sf-radius);background:var(--sf-surface-2);cursor:pointer;white-space:normal;transition:border-color .15s,background .15s;transform:none}
+.sf .convo .chips.grid2 .chip{font-size:15px;padding:12px 13px}
+.sf .convo .chip:hover{border-color:#566070;background:var(--sf-surface-2);transform:none}
+.sf .convo .chip.picked{border-color:var(--sf-accent);background:rgba(59,157,255,.08)}
+.sf .convo .chip .arr{opacity:0;color:var(--sf-accent);font-weight:600;transition:opacity .15s}
+.sf .convo .chip:hover .arr,.sf .convo .chip.picked .arr{opacity:1}
+.sf .convo .chip .tick{width:18px;height:18px;flex:0 0 18px;border-radius:5px;border:1.5px solid #566070;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;color:transparent;transition:.15s}
+.sf .convo .chip.picked .tick{background:var(--sf-accent);border-color:var(--sf-accent);color:var(--sf-cta-text)}
+.sf .qa{min-height:262px;display:flex;flex-direction:column;justify-content:center}
+.sf .screen{display:none}
+.sf .screen.on{display:block}
+.sf .convo .screen label{margin-top:12px}
+.sf .convo .screen .q + label{margin-top:0}
+.sf .convo label.checkrow{display:flex;align-items:flex-start;gap:10px;margin:12px 0 2px;font-size:14.5px;font-weight:400;line-height:1.45;color:var(--sf-muted);cursor:pointer;user-select:none;-webkit-user-select:none}
+.sf .convo label.checkrow input{width:17px;height:17px;flex:none;margin:2px 0 0;accent-color:var(--sf-accent);cursor:pointer}
+.sf .convo label .opt{font-weight:400;color:var(--sf-muted)}
+.sf .err{display:none;color:var(--sf-warm);font-size:14px;font-weight:500;line-height:1.4;margin-top:10px}
+.sf .backl,.sf .skiplink,.sf .xtoggle{background:none;border:0;padding:0;cursor:pointer;font:500 14px/1.3 var(--sf-font);color:var(--sf-muted)}
+.sf .backl{margin-top:16px;opacity:1}
+.sf .backl:hover,.sf .xtoggle:hover{color:var(--sf-text)}
+.sf .xtoggle{margin:12px 0 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sf-edge)}
+.sf .xbox .xhint{font-size:13px;color:var(--sf-muted);margin:8px 0 6px}
+.sf .navrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* phone number: the country code button and the number */
+.sf .phone-wrap{display:flex;gap:8px}
+.sf .ccbtn{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:14px 13px;border-radius:var(--sf-radius);border:1px solid var(--sf-edge);background:var(--sf-surface-2);color:var(--sf-text);font:500 17px/1.25 var(--sf-font);cursor:pointer;white-space:nowrap;transition:border-color .15s}
+.sf .ccbtn:hover,.sf .ccbtn:focus{border-color:var(--sf-accent);outline:none;background:var(--sf-surface-2)}
+.sf .ccbtn .cc-caret{width:7px;height:7px;border-right:1.5px solid var(--sf-muted);border-bottom:1.5px solid var(--sf-muted);transform:rotate(45deg) translateY(-2px);opacity:1;font-size:0}
+.sf .phone-wrap input{flex:1;min-width:0}
+.sf .cc-pop{display:none;position:absolute;z-index:30;margin-top:6px;width:min(340px,86%);max-height:290px;background:var(--sf-surface-2);border:1px solid var(--sf-edge);border-radius:var(--sf-radius);box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden;flex-direction:column}
+.sf .cc-pop.open{display:flex}
+.sf .convo .cc-search{margin:10px;width:auto;padding:10px 12px;font-size:15px;background:var(--sf-bg)}
+.sf .cc-list{overflow-y:auto;padding:0 6px 8px}
+.sf .cc-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:9px;background:none;color:var(--sf-text);font:400 15px/1.3 var(--sf-font);cursor:pointer}
+.sf .cc-opt:hover,.sf .cc-opt.kb{background:rgba(59,157,255,.10)}
+.sf .cc-opt .cc-dial{margin-left:auto;color:var(--sf-muted);font-family:var(--sf-mono);font-size:12.5px}
+.sf .cc-grouplabel{font-family:var(--sf-mono);font-weight:500;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-muted);padding:12px 12px 6px}
+/* the estimate strip at the foot of the card: a quiet inset, never a second panel colour */
+.sf .est{margin-top:20px;border-radius:var(--sf-radius);padding:14px 16px 13px;position:relative;overflow:hidden;background:var(--sf-bg);border:1px solid var(--sf-line)}
+.sf .elabel{font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:9px;color:var(--sf-muted)}
+.sf .elabel .live{width:7px;height:7px;border-radius:50%;background:var(--sf-accent);box-shadow:none;animation:none}
+.sf .ewait{font-size:14.5px;line-height:1.45;margin:7px 0 10px;font-style:normal;color:var(--sf-soft)}
+.sf .acc{display:flex;align-items:center;gap:10px}
+.sf .acc>span{font-family:var(--sf-mono);font-weight:500;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-muted)}
+.sf .accbar{flex:1;height:4px;border-radius:2px;overflow:hidden;background:var(--sf-surface-2)}
+.sf .accbar i{display:block;height:100%;width:0%;border-radius:2px;background:var(--sf-accent);transition:width .5s ease}
+.sf .accpct{font-family:var(--sf-mono);font-size:11px;font-weight:500;min-width:34px;text-align:right;color:var(--sf-text)}
+/* the last screen of the form */
+.sf .done{text-align:center;padding:8px 0}
+.sf .done svg{width:54px;height:54px;margin-bottom:12px}
+.sf .done svg circle,.sf .done svg path,.sf .check circle,.sf .check path{fill:none;stroke:var(--sf-accent)}
+.sf .dtitle{font-size:23px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px;color:var(--sf-text)}
+.sf .dsub{font-size:15px;line-height:1.55;max-width:380px;margin:0 auto 4px;color:var(--sf-muted)}
+.sf .done .cbtn{text-decoration:none}
+
+/* the two doors of the live layout: ONE blue button, the second one solid light */
+.sf .doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px;margin:30px auto 0}
+.sf .doors .cbtn{margin:0}
+.sf .doors .cbtn.alt{font-size:19px;padding:17px 24px}
+.sf .reveal{max-width:560px;margin:40px auto 0}
+.sf .belowcard{display:flex;flex-direction:column;align-items:center;gap:14px;margin:22px auto 0;text-align:center}
+.sf .belowcard .trustmini{margin:0}
+/* the second way in (the call), as a quiet line: words, a blue arrow, a small note. Never a second button here. */
+.sf .calllink{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 10px;font-size:16px;font-weight:600;color:var(--sf-text);text-decoration:none}
+.sf .calllink i{font-style:normal;color:var(--sf-accent);margin-left:6px;display:inline-block;transition:transform .15s}
+.sf .calllink:hover i{transform:translateX(3px)}
+.sf .calllink small{font-size:13.5px;font-weight:400;color:var(--sf-muted)}
+.sf .convo .xbox textarea{margin-top:0}
+.sf .convo .screen .cbtn + .err{margin-top:12px}
+/* two columns: words (or the 16:9 slot) on the left, the card on the right */
+.sf .cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:52px;align-items:start;margin:44px auto 0;text-align:left}
+.sf .cols .copy{padding-top:64px}
+.sf .cols .copy .eyebrow{margin-bottom:18px}
+.sf .cols .copy h1{font-size:clamp(32px,3.1vw,42px);line-height:1.07}
+.sf .cols .copy .sub{margin:18px 0 0;max-width:520px}
+.sf .cols .copy .trustmini{text-align:left;margin:22px 0 0;max-width:none;text-wrap:wrap}
+.sf .cols .copy .arrow{margin-top:26px}
+.sf .cols.media{align-items:start;gap:40px;margin-top:34px}
+.sf .cols.media .side .trustmini{text-align:left;margin:18px 0 0;max-width:none;text-wrap:wrap}
+.sf .cols.media .side .arrow{margin-top:16px}
+/* the 16:9 slot: where the sales video sits once there is one. Until then it shows what it is for. */
+.sf .vslot{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg);background:radial-gradient(90% 80% at 50% 8%,rgba(59,157,255,.16),transparent 64%),linear-gradient(180deg,#14171C 0%,#0D0F12 100%);box-shadow:var(--sf-shadow);overflow:hidden;display:grid;place-items:center}
+.sf .vslot .play{width:72px;height:72px;border-radius:50%;background:#FFFFFF;color:#0A0B0D;display:grid;place-items:center;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.sf .vslot .play svg{width:24px;height:24px;margin-left:4px}
+.sf .vslot .vlabel{position:absolute;left:18px;bottom:16px;font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-muted)}
+/* the narrow, form-first page */
+.sf .narrow{max-width:560px;margin:34px auto 0;text-align:left}
+.sf .narrow h1{font-size:clamp(27px,2.5vw,32px);line-height:1.12}
+.sf .narrow .sub{font-size:17px;margin:12px 0 0}
+.sf .narrow .convo{margin-top:24px}
+.sf .narrow .trustmini{text-align:left;margin:22px 0 0;text-wrap:wrap}
+.sf .narrow .quotes{grid-template-columns:1fr;margin-top:22px;border-top:1px solid var(--sf-line)}
+.sf .narrow .quote,.sf .narrow .quote + .quote{padding:22px 0 18px;border-left:0;border-bottom:1px solid var(--sf-line)}
+.sf .narrow .quote:last-child{border-bottom:0}
+/* the sections under the first screen */
+.sf section.block{position:relative;z-index:1;border-top:1px solid var(--sf-line);margin-top:76px;padding:72px 0 0}
+.sf section.block + section.block{margin-top:72px}
+.sf section.block .eyebrow{margin-bottom:16px}
+.sf h2.sec{font-size:clamp(27px,3vw,40px);line-height:1.08;margin:0;max-width:20em;text-align:left}
+.sf .sec-sub{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--sf-muted);max-width:600px;text-align:left}
+.sf .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:38px 0 0;padding:0;border-top:1px solid var(--sf-line)}
+.sf .steps li{padding:26px 32px 4px 0}
+.sf .steps li + li{padding-left:32px;border-left:1px solid var(--sf-line)}
+.sf .steps .n{font-family:var(--sf-mono);font-weight:500;font-size:11.5px;letter-spacing:.12em;color:var(--sf-accent)}
+.sf .steps h3{margin:12px 0 0;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.sf .steps p{margin:8px 0 0;font-size:16px;line-height:1.55;color:var(--sf-muted)}
+.sf .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:38px 0 0;border-top:1px solid var(--sf-line)}
+.sf .quote{background:none;border:0;border-radius:0;padding:26px 32px 4px 0}
+.sf .quote + .quote{padding-left:32px;border-left:1px solid var(--sf-line)}
+.sf .quote .stars{color:var(--sf-text);font-size:12px;letter-spacing:3px;margin:0 0 12px}
+.sf .quote p{font-size:16px;line-height:1.6;margin:0 0 14px;color:var(--sf-soft)}
+.sf .quote .who{font-size:14.5px;font-weight:600;color:var(--sf-text)}
+.sf .final h2{font-size:clamp(27px,3vw,40px);line-height:1.08;margin:0}
+.sf .final p{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--sf-muted);max-width:560px}
+.sf .final .cbtn{display:inline-flex;flex-direction:row;width:auto;margin-top:30px;padding:0 30px;height:58px;font-size:17.5px}
+/* the thank-you and pick-a-time pages of the estimate funnel */
+.sf .after{max-width:760px;margin:44px auto 0;text-align:center}
+.sf .after .check{width:54px;height:54px;margin:0 auto 18px;display:block}
+.sf .after .check circle,.sf .after .check path{stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.sf .after h1{font-size:clamp(30px,3.2vw,42px)}
+.sf .after > p{color:var(--sf-muted);font-size:18px;line-height:1.55;margin:16px auto 0;max-width:640px}
+.sf .after .mins{color:var(--sf-text);font-weight:600}
+.sf .after .convo{margin-top:34px}
+.sf .kick{font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-accent);margin:0 0 10px}
+.sf .after .convo h2{font-size:24px;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
+.sf .after .convo .sub{font-size:16px;margin:0 0 18px;max-width:none}
+
+/* ---------- phone ---------- */
+@media (max-width:920px){
+  body.sf,body.sfp{font-size:16px}
+  .sf .hwrap{padding:0 18px}
+  .sf .hhead{padding-top:18px}
+  .sf .hpill{display:none}
+  .sf-lockup{font-size:18px}
+  .sf .top{margin-top:26px}
+  .sf .eyebrow,.sfp .eyebrow{font-size:10.5px;letter-spacing:.09em;gap:9px;margin-bottom:12px}
+  .sf .eyebrow::before,.sfp .eyebrow::before{width:18px}
+  .sf h1{font-size:clamp(28px,7.6vw,38px)}
+  .sf .sub{font-size:17px;margin-top:12px}
+  .sf .trustmini{font-size:13.5px;margin-top:14px}
+  .sf .offer{margin-top:20px;gap:16px}
+  .sf .stage{padding:18px 14px 14px}
+  .sf .lm{max-width:300px}
+  .sf .stage .chips span{font-size:10px;padding:4px 9px}
+  .sf .convo{padding:20px 18px}
+  .sf .q{font-size:22px}
+  .sf .convo label.choice{padding:11px 10px;font-size:15px;gap:8px}
+  .sf .convo .chips.grid2 .chip{font-size:14px;padding:11px 10px}
+  .sf .doors{grid-template-columns:1fr;gap:10px;margin-top:22px}
+  .sf .reveal{margin-top:26px}
+  .sf .cols,.sf .cols.media{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
+  .sf .cols .copy h1{font-size:clamp(28px,7.6vw,38px)}
+  .sf .cols .copy{padding-top:0}
+  .sf .cols .copy .arrow{margin-top:18px}
+  .sf .vslot .play{width:58px;height:58px}
+  .sf .vslot .play svg{width:20px;height:20px}
+  .sf .narrow{margin-top:22px}
+  .sf section.block{margin-top:52px;padding-top:50px}
+  .sf section.block + section.block{margin-top:50px}
+  .sf .steps,.sf .quotes{grid-template-columns:minmax(0,1fr);margin-top:24px}
+  .sf .steps li,.sf .quote{padding:20px 0 18px}
+  .sf .steps li + li,.sf .quote + .quote{padding-left:0;border-left:0;border-top:1px solid var(--sf-line)}
+  .sf .final .cbtn{display:flex;width:100%;height:56px;padding:0 18px;font-size:17px}
+  .sf .footer{margin-top:48px}
+  .sf .after{margin-top:26px}
+  .sf .after > p{font-size:17px}
+  .sfp nav.top .wrap{padding:18px 18px 0}
+  .sfp header.hero{padding-top:28px}
+  .sfp .card{padding:20px 18px}
+  .sfp .sub{font-size:17px}
+}
+@media (max-width:480px){
+  .sf .convo .chips.grid2{grid-template-columns:1fr}
+  .sf .convo .frow{grid-template-columns:1fr}
+}
+/* desktop: the asset and what is inside on the left, the question card on the right, all on the first screen */
+@media (min-width:980px){
+  .sf .offer:not(.one){grid-template-columns:1.06fr .94fr;grid-template-rows:auto 1fr;column-gap:44px;row-gap:16px;align-items:start}
+  .sf .offer:not(.one) .asset{grid-column:1;grid-row:1}
+  .sf .offer:not(.one) .ticks{grid-column:1;grid-row:2}
+  .sf .offer:not(.one) .convo{grid-column:2;grid-row:1 / span 2}
+}
+@media (prefers-reduced-motion:reduce){.sf *,.sfp *{transition:none!important;animation:none!important}}

@@ -1,0 +1,34 @@
+/* preview.css: the furniture of the PREVIEW only (the strip on top, the "preview only" notes, the box that
+   stands in for the booking calendar). None of this is part of the brand and none of it ships. */
+.pv-strip{position:relative;z-index:50;display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;padding:9px 16px;background:#121418;border-bottom:1px solid #262A32;color:#A9AFB9;font:500 13px/1.35 'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;text-align:center}
+.pv-strip b{font:500 10.5px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#04111F;background:#E9EEF5;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.pv-strip a{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#3B9DFF;white-space:nowrap}
+
+.pv-note{display:block;margin:12px 0 0;padding:10px 12px;border:1px dashed #333A45;border-radius:10px;background:transparent;color:#A9AFB9;font:400 13.5px/1.45 'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;text-align:left}
+.pv-note b{display:inline-block;margin-right:8px;font:500 10.5px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFFFFF}
+.pv-note a{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#3B9DFF}
+.pv-note[hidden]{display:none}
+
+/* the stand-in for the booking calendar: a neutral outline, so nobody reads it as the real widget */
+.pv-cal{border:1px dashed #3A404B;border-radius:14px;background:#0D0F12;padding:16px;text-align:left}
+.pv-cal-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.pv-cal-h span{font:500 10.5px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFFFFF}
+.pv-cal-h span + span{color:#7C8593}
+.pv-cal-b{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.pv-cal-m{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pv-cal-m i{font:500 10px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#7C8593;text-align:center;padding:0 0 4px}
+.pv-cal-m span{aspect-ratio:1/1;border-radius:8px;border:1px solid #1E2229;display:grid;place-items:center;font:500 12px/1 'Hanken Grotesk',Arial,sans-serif;color:#5A626E}
+.pv-cal-m span.o{border-color:#4A5362;color:#DCE1E8}
+.pv-cal-m span.x{border-color:transparent}
+.pv-cal-t{display:grid;gap:8px;align-content:start}
+.pv-cal-t i{font:500 10px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#7C8593;padding:0 0 4px}
+.pv-cal-t span{height:38px;border-radius:9px;border:1px solid #2A2F38;display:grid;place-items:center;font:500 13px/1 'Hanken Grotesk',Arial,sans-serif;color:#7C8593}
+.pv-cal + .pv-note{margin-top:12px}
+@media (max-width:560px){
+  .pv-strip b{white-space:normal;line-height:1.4}
+  .pv-cal{padding:12px}
+  .pv-cal-b{grid-template-columns:minmax(0,1fr)}
+  .pv-cal-m{gap:4px}
+  .pv-cal-t{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pv-cal-t i{grid-column:1 / -1}
+}

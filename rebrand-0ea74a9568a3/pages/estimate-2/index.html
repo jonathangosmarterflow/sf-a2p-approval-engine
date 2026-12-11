@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Preview: Estimate 2 | Smarter Flow</title>
+<link rel="stylesheet" href="../sf-next.css">
+<link rel="stylesheet" href="../preview.css">
+</head>
+<body class="sf est">
+<div class="pv-strip"><b>Estimate 2</b><span>Preview. Not live. Nothing you type is sent.</span><a href="../../">All previews</a></div>
+<div class="hwrap">
+  <div class="hhead"><span class="sf-lockup" aria-label="Smarter Flow"><span class="sf-word"><b>Smarter</b><i>Flow</i></span></span><div class="hpill">&#9733; Top-3 most-reviewed on the HighLevel Directory</div></div>
+<main>
+  <div class="top">
+    <span class="eyebrow">Free &middot; Instant &middot; No sales call</span>
+    <h1>Know your HighLevel project&#39;s price in minutes, or talk it through with <em>someone who has done hundreds of them</em>.</h1>
+    <p class="sub">Get an instant AI estimate built from real billed hours, no sales call required. Or book a free 30-minute call and we will map it out together. Your choice.</p>
+  </div>
+  <div class="offer one">
+        <section class="convo" id="convo">
+          <div class="ctop">
+            <div class="stepl">Step <span class="snum">1</span> of 7</div>
+            <div class="pbar"><i id="pbar" style="width:6%"></i></div>
+          </div>
+          <div class="qa">
+            <div class="screen s0 on">
+              <div class="q">First, where should we send your estimate?</div>
+              <label for="f-name">Your name</label>
+              <input id="f-name" type="text" autocomplete="name" placeholder="Alex Rivera">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" autocomplete="email" placeholder="alex@business.com">
+              <label for="f-phone">Phone</label>
+              <div class="phone-wrap">
+                <button type="button" class="ccbtn" id="ccbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code"><span id="cc-dialsel">+1</span><span class="cc-caret"></span></button>
+                <input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 012-3456">
+              </div>
+              <div class="cc-pop" id="cc-pop">
+                <input class="cc-search" id="cc-search" type="text" placeholder="Search country or code&hellip;" autocomplete="off">
+                <div class="cc-list" id="cc-list"></div>
+              </div>
+              <button type="button" class="cbtn" id="go1">Start my estimate</button>
+              <div class="err" id="err0" role="alert">Please add a valid email so we can send your estimate.</div>
+              <div class="fine">Free. No sales call. Takes about 60 seconds.</div>
+              <div class="fine" style="margin-top:6px">Rather talk it through live? <a href="book.html">Book a free consulting call&nbsp;&#8594;</a></div>
+            </div>
+            <div class="screen s1">
+              <div class="q">Tell us about your business.</div>
+              <label for="f-biz">Business name</label>
+              <input id="f-biz" type="text" placeholder="Acme Home Services">
+              <label for="f-web">Business website</label>
+              <input id="f-web" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com">
+              <label class="checkrow" for="f-noweb"><input type="checkbox" id="f-noweb">I don&#39;t have a website</label>
+              <div class="xtra"><button type="button" class="xtoggle" data-x="1">+ Add extra detail (optional)</button>
+              <div class="xbox" id="xbox-1" hidden><div class="xhint">Totally optional, but anything you share helps us make your estimate as accurate as possible.</div>
+              <textarea id="f-note-1" maxlength="1200" rows="2" placeholder="e.g. what you sell, how leads come in today, what's working and what isn't..."></textarea></div></div>
+              <button type="button" class="cbtn" id="go2">Continue</button>
+              <div class="err" id="err1" role="alert">Please add your business name and website, or check &ldquo;I don&rsquo;t have a website&rdquo;.</div>
+              <div class="navrow"><button type="button" class="backl">&#8592; back</button></div>
+            </div>
+            <div class="screen s2">
+              <div class="q">What industry are you in?</div>
+              <div class="chips grid2 chips-industry"></div>
+              <div id="indother" hidden>
+                <label for="f-industry-other">Your industry</label>
+                <input id="f-industry-other" type="text" placeholder="e.g. Solar installers">
+                <button type="button" class="cbtn" id="goInd">Continue</button>
+                <div class="err" id="err2" role="alert">Please tell us your industry.</div>
+              </div>
+              <div class="xtra"><button type="button" class="xtoggle" data-x="2">+ Add extra detail (optional)</button>
+              <div class="xbox" id="xbox-2" hidden><div class="xhint">Totally optional, but anything you share helps us make your estimate as accurate as possible. Type it, then pick your industry above.</div>
+              <textarea id="f-note-2" maxlength="1200" rows="2" placeholder="e.g. how your industry books jobs, seasonal patterns, anything that makes it different..."></textarea></div></div>
+              <button type="button" class="backl">&#8592; back</button>
+            </div>
+            <div class="screen s3">
+              <div class="q">How big is your team?</div>
+              <div class="chips chips-team"></div>
+              <div class="xtra"><button type="button" class="xtoggle" data-x="3">+ Add extra detail (optional)</button>
+              <div class="xbox" id="xbox-3" hidden><div class="xhint">Totally optional, but anything you share helps us make your estimate as accurate as possible. Type it, then pick your team size above.</div>
+              <textarea id="f-note-3" maxlength="1200" rows="2" placeholder="e.g. who will use the system day to day, roles, how comfortable they are with tech..."></textarea></div></div>
+              <button type="button" class="backl">&#8592; back</button>
+            </div>
+            <div class="screen s4">
+              <div class="q">What do you need? Pick all that apply.</div>
+              <div class="chips grid2 chips-needs"></div>
+              <div id="needother" hidden>
+                <label for="f-need-other">Tell us what you need</label>
+                <input id="f-need-other" type="text" placeholder="e.g. Membership site with gated courses">
+              </div>
+              <div class="xtra"><button type="button" class="xtoggle" data-x="4">+ Add extra detail (optional)</button>
+              <div class="xbox" id="xbox-4" hidden><div class="xhint">Totally optional, but anything you share helps us make your estimate as accurate as possible.</div>
+              <textarea id="f-note-4" maxlength="1200" rows="2" placeholder="e.g. must-have features, tools to connect, examples of what you want..."></textarea></div></div>
+              <button type="button" class="cbtn" id="goNeeds">Continue &#8594;</button>
+              <div class="err" id="err4" role="alert">Pick at least one, or choose &#8220;Not sure yet&#8221;.</div>
+              <button type="button" class="backl">&#8592; back</button>
+            </div>
+            <div class="screen s5">
+              <div class="q">What&#39;s in your HighLevel account today?</div>
+              <div class="chips chips-account"></div>
+              <div class="xtra"><button type="button" class="xtoggle" data-x="5">+ Add extra detail (optional)</button>
+              <div class="xbox" id="xbox-5" hidden><div class="xhint">Totally optional, but anything you share helps us make your estimate as accurate as possible. Type it, then pick an option above.</div>
+              <textarea id="f-note-5" maxlength="1200" rows="2" placeholder="e.g. what's already built in your account, what's messy, what you want to keep..."></textarea></div></div>
+              <button type="button" class="backl">&#8592; back</button>
+            </div>
+            <div class="screen s6">
+              <div class="q">When do you want it live?</div>
+              <div class="chips chips-time"></div>
+              <div id="datepick" hidden>
+                <label for="f-launchdate">Your launch date</label>
+                <input id="f-launchdate" type="date">
+                <div class="err" id="errdate" role="alert">Please pick your launch date.</div>
+              </div>
+              <label for="f-details" style="margin-top:16px">Anything else about your project? <span class="opt">(the more detail the sharper your estimate &middot; tip: tap your keyboard mic and just talk)</span></label>
+              <textarea id="f-details" maxlength="6000" rows="3" placeholder="e.g. we get 40 calls a week and miss half of them, want an AI receptionist + CRM"></textarea>
+              <div class="err" id="errdetails" role="alert">Please tell us a bit about your project so we can estimate it.</div>
+              <label for="f-channel">Where do you answer fastest? <span class="opt">(optional)</span></label>
+              <select id="f-channel">
+                <option value="">No preference</option>
+                <option value="email">Email</option>
+                <option value="phone">Phone call</option>
+                <option value="sms" id="f-channel-sms">Text (SMS)</option>
+              </select>
+              <label class="checkrow" for="f-whatsapp"><input type="checkbox" id="f-whatsapp"><span>I&#39;m open to Smarter Flow sending me project updates on WhatsApp in the future.</span></label>
+              <button type="button" class="cbtn" id="goFinish">Get my estimate &#8594;</button>
+              <div class="err" id="errtime" role="alert">Please pick a timeline above.</div>
+              <button type="button" class="backl">&#8592; back</button>
+            </div>
+            <div class="screen s7">
+              <div class="done">
+                <svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="26" stroke-width="3.5"/><path d="M19 31l8 8 15-17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="dtitle">Thank you! Your estimate is on its way</div>
+                <div class="dsub" id="dsub">We just sent your personalized estimate, hours and price, to your inbox from Jonathan at gosmarterflow.com. Check spam if you don&#39;t see it.</div>
+                <a class="cbtn" id="dbtn" href="book.html">Book your free consulting call &rarr;</a>
+              </div>
+            </div>
+          </div>
+          <div class="est">
+            <div class="elabel"><span class="live"></span>Your estimate</div>
+            <div class="ewait" id="ewait">Answer the quick questions and we&#39;ll calculate your real estimate as you go&hellip;</div>
+            <div class="acc"><span>Progress</span><div class="accbar"><i id="accbar"></i></div><span class="accpct" id="accpct">0%</span></div>
+          </div>
+        </section>
+  </div>
+  <div class="belowcard">
+      <div class="trustmini"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Rated <b>5/5</b> across <b>65+ reviews</b> on the official HighLevel Directory &middot; <b>#3</b> most-reviewed</div>
+      <a class="calllink" href="book.html"><span>Book a free 30-minute call<i>&#8594;</i></span><small>prefer to talk it through live</small></a>
+    </div>
+</main>
+  <section class="block">
+    <p class="eyebrow">How it works</p>
+    <h2 class="sec">Three steps, mostly hands-off</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Get your instant estimate</h3><p>Answer a few quick questions and your real range, hours and price, lands in your inbox in minutes. No sales call required to get your number.</p></li>
+      <li><span class="n">02</span><h3>Free consulting call</h3><p>When you&#39;re ready, we walk through your project and lock the exact plan together. Already on HighLevel? We plug in live and run an AI-powered audit too. Still no obligation.</p></li>
+      <li><span class="n">03</span><h3>We build it</h3><p>We build it right, keep you updated on your schedule, and you never have to chase us for status.</p></li>
+    </ol>
+  </section>
+  <section class="block">
+    <p class="eyebrow">What clients say</p>
+    <h2 class="sec">65+ five-star reviews and counting</h2>
+    <p class="sec-sub">Real words from people we&#39;ve built for on the HighLevel Directory.</p>
+    <div class="quotes">
+      <div class="quote"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"We&#39;d worked with two other techs who left projects half-done. Jonathan&#39;s team was the complete opposite: organized, reliable, and truly committed to results. If you want a team that actually follows through, we recommend Smarter Flow."</p><div class="who">Hunnie Moh</div></div>
+      <div class="quote"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"They understood exactly what we needed and built it right. The whole process was smooth and professional, and the end result works perfectly for our team."</p><div class="who">Darren Petty</div></div>
+      <div class="quote"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"What stood out most was how hands-on they were. They made sure everything was properly structured and actually usable for our business. Solid team, very responsive, and they know what they&#39;re doing."</p><div class="who">David Giraldo</div></div>
+    </div>
+  </section>
+  <section class="block final">
+    <h2>Ready for a straight answer?</h2>
+    <p>Get your free, personalized estimate now. A real number in your inbox in minutes, no pressure and no obligation.</p>
+    <a href="#convo" class="cbtn" id="jumpEstimate">Get my free estimate &#8594;</a>
+  </section>
+  <footer class="footer">
+    <span class="sf-lockup" aria-label="Smarter Flow"><span class="sf-word"><b>Smarter</b><i>Flow</i></span></span>
+    HighLevel Certified &middot; jonathan@gosmarterflow.com<br>
+    &copy; 2026 Smarter Flow &middot; All rights reserved
+  </footer>
+</div>
+<script src="../logo.js"></script>
+<script src="../est.js"></script>
+</body>
+</html>

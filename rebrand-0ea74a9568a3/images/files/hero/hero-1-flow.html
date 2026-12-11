@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Smarter Flow hero visual 1</title>
+<!-- Smarter Flow hero visual 1, "Flow". STAGED preview, not live. To use it on a page: lift the <svg> and the <style> below into the hero slot (16:9).
+     It plays once on load (under 1.5 s) and rests. Nothing is tied to scroll. Reduced-motion users get the resting picture at once. -->
+<style>html,body{margin:0;background:#0A0B0D}svg{display:block;width:100%;height:auto}
+.in,.out{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.in{stroke:#A9AFB9;stroke-opacity:.5;stroke-width:5;animation:draw .7s cubic-bezier(.3,.1,.2,1) backwards}
+.out{stroke:#FFFFFF;stroke-opacity:.85;stroke-width:6;animation:draw .62s cubic-bezier(.2,.7,.2,1) backwards}
+.out.hot{stroke:#3B9DFF;stroke-opacity:1;stroke-width:11}
+.mark{transform-origin:800px 450px;animation:pop .5s .38s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Tangled lines pass through the Smarter Flow mark and leave in order"><defs><radialGradient id="h1g" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="520"><stop offset="0" stop-color="#3B9DFF" stop-opacity="0.17"/><stop offset=".5" stop-color="#3B9DFF" stop-opacity="0.068"/><stop offset="1" stop-color="#3B9DFF" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="900" fill="#0A0B0D"/><circle cx="800" cy="450" r="520" fill="url(#h1g)"/><path class="in" style="animation-delay:0.00s" pathLength="1" d="M-40 450 C120 441 171 456 301 433 S504.3 581.1 654.3 581.1"/><path class="in" style="animation-delay:0.03s" pathLength="1" d="M-40 120 C120 220 136 226 266 218 S467.0 520.2 617.0 520.2"/><path class="in" style="animation-delay:0.06s" pathLength="1" d="M-40 780 C120 819 142 535 272 588 S454.0 450.0 604.0 450.0"/><path class="in" style="animation-delay:0.09s" pathLength="1" d="M-40 285 C120 184 194 217 324 266 S467.0 379.8 617.0 379.8"/><path class="in" style="animation-delay:0.12s" pathLength="1" d="M-40 615 C120 522 185 423 315 453 S504.3 318.9 654.3 318.9"/><path class="out" style="animation-delay:0.70s" pathLength="1" d="M948.4 322.0 H1640"/><path class="out" style="animation-delay:0.66s" pathLength="1" d="M985.3 386.0 H1640"/><path class="out hot" style="animation-delay:0.62s" pathLength="1" d="M996.0 450.0 H1640"/><path class="out" style="animation-delay:0.66s" pathLength="1" d="M985.3 514.0 H1640"/><path class="out" style="animation-delay:0.70s" pathLength="1" d="M948.4 578.0 H1640"/><g class="mark"><g transform="translate(625 275) scale(5.46875)"><mask id="sf1-h1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><circle cx="32" cy="32" r="21.5" fill="none" stroke="#fff" stroke-width="13"/><circle cx="47.2" cy="16.8" r="11.7" fill="#000"/></mask><rect width="64" height="64" fill="#FFFFFF" mask="url(#sf1-h1)"/><circle cx="47.2" cy="16.8" r="7.5" fill="#3B9DFF"/></g></g></svg>
+</body></html>

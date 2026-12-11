@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Review: the Smarter Flow pages in the new look</title>
+<link rel="stylesheet" href="sf-next.css">
+<link rel="stylesheet" href="preview.css">
+
+<style>
+body{margin:0;background:var(--sf-bg);color:var(--sf-text);font-family:var(--sf-font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit}
+.rw{max-width:1560px;margin:0 auto;padding:0 32px 90px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0 0}
+.rhead span.l{font-family:var(--sf-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-muted)}
+h1{font-size:clamp(32px,3.4vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:44px 0 0;max-width:20em}
+h1 em{font-style:normal;color:var(--sf-accent)}
+.lede{color:var(--sf-muted);font-size:19px;max-width:760px;margin:16px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:34px 0 0;border-top:1px solid var(--sf-line);padding:0;list-style:none}
+.how li{padding:20px 28px 0 0;color:var(--sf-muted);font-size:16px}
+.how li + li{padding-left:28px;border-left:1px solid var(--sf-line)}
+.how b{display:block;color:var(--sf-text);font-weight:600;font-size:17px;margin:8px 0 4px}
+.how .n,.kick{font-family:var(--sf-mono);font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0}
+nav.toc a{font-family:var(--sf-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--sf-text);border:1px solid #3A404B;border-radius:999px;padding:7px 12px}
+nav.toc a:hover{border-color:var(--sf-accent)}
+section{border-top:1px solid var(--sf-line);margin-top:76px;padding-top:56px}
+h2{font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:12px 0 0}
+h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin:0}
+.sub{color:var(--sf-muted);max-width:820px;margin:12px 0 0}
+.src{font-family:var(--sf-mono);font-size:11.5px;color:#7C8593;margin:10px 0 0;word-break:break-all}
+.pick{margin:26px 0 0;border:1px solid rgba(59,157,255,.5);background:rgba(59,157,255,.08);border-radius:var(--sf-radius-lg);padding:20px 22px;max-width:980px}
+.pick b{font-weight:600}
+.pick .kick{display:block;margin-bottom:6px}
+figure{margin:0}
+figcaption{font-family:var(--sf-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-muted);margin:10px 0 0}
+.shot{display:block;border:1px solid #2F3540;border-radius:12px;overflow:hidden;background:#000;line-height:0}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{border-color:var(--sf-accent)}
+.ba{display:grid;grid-template-columns:minmax(0,1440fr) minmax(0,1440fr) minmax(0,390fr) minmax(0,390fr);gap:18px;margin:28px 0 0;align-items:start}
+.ver{margin:44px 0 0;padding:28px;border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg);background:var(--sf-surface)}
+.ver.is-pick{border-color:rgba(59,157,255,.6)}
+.vh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+.vh .num{font-size:30px;font-weight:600;letter-spacing:-.03em}
+.vh .tag{font-family:var(--sf-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-cta-text);background:var(--sf-accent);border-radius:999px;padding:5px 10px}
+.vh .what{font-size:19px;font-weight:600}
+.ver p{color:var(--sf-muted);margin:8px 0 0;max-width:900px}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 0;font-weight:600}
+.links a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sf-accent)}
+.links a.open{display:inline-block;background:var(--sf-cta);color:var(--sf-cta-text);text-decoration:none;font-weight:700;border-radius:999px;padding:11px 20px}
+.links a.open:hover{background:var(--sf-cta-hover)}
+.vs{display:grid;grid-template-columns:minmax(0,1440fr) minmax(0,390fr);gap:18px;margin:20px 0 0;align-items:start}
+.vs3{display:grid;grid-template-columns:minmax(0,400fr) minmax(0,1440fr) minmax(0,390fr);gap:18px;margin:20px 0 0;align-items:start}
+.vs3 .today{display:grid;gap:14px}
+.vs3 .today figure.ph{max-width:46%}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0 0}
+.strip.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.strip.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip.wide{grid-template-columns:minmax(0,1440fr) minmax(0,390fr)}
+table{border-collapse:collapse;margin:22px 0 0;font-size:16px;max-width:900px;width:100%}
+td,th{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--sf-line);vertical-align:top}
+th{font-family:var(--sf-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sf-muted)}
+td.sw i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #3A404B}
+ul.plain{margin:16px 0 0;padding-left:20px;color:var(--sf-muted);max-width:900px}
+ul.plain li{margin:6px 0}
+ul.plain b{color:var(--sf-text);font-weight:600}
+.walk{margin:18px 0 0;font-family:var(--sf-mono);font-size:12px;color:var(--sf-muted);line-height:1.8}
+.walk b{color:var(--sf-accent);font-weight:500}
+footer{border-top:1px solid var(--sf-line);margin-top:80px;padding-top:26px;color:var(--sf-muted);font-size:13px}
+@media (max-width:900px){
+  .rw{padding:0 16px 60px}
+  .how{grid-template-columns:1fr}.how li + li{padding-left:0;border-left:0}
+  .ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ba .col.d{grid-column:1 / -1}
+  .vs,.strip.wide,.vs3{grid-template-columns:minmax(0,1fr)}
+  .vs3 .today{grid-template-columns:minmax(0,3fr) minmax(0,1fr);order:3}
+  .vs3 .today figure.ph{max-width:none}
+  .vs3 > figure:last-child{max-width:300px}
+  .vs figure:last-child,.strip.wide figure:last-child{max-width:300px}
+  .strip,.strip.six,.strip.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ver{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="pv-strip"><b>Review page</b><span>Preview. Not live. Nothing you type is sent.</span><a href="../">All previews</a></div>
+<div class="rw">
+  <div class="rhead"><span class="sf-lockup" aria-label="Smarter Flow"><span class="sf-word"><b>Smarter</b><i>Flow</i></span></span><span class="l">Pages &middot; review</span></div>
+  <h1>The Smarter Flow pages in <em>the new look</em>.</h1>
+  <p class="lede">Every page below is a copy of a real Smarter Flow page, re-dressed in the HVAC Foundry look: near-black, white type, one blue, the same buttons and cards. The words, the offer, the price and the form steps are the ones that are live today. Nothing here is live and nothing was changed on the real pages.</p>
+  <ol class="how">
+    <li><span class="n">01</span><b>Each version has a number</b>Say "Estimate 2" or "Estimate 4, but with the star line from 1". That is enough.</li>
+    <li><span class="n">02</span><b>Today sits beside the new look</b>The "today" pictures come from the real page files on this Mac, not from the live site.</li>
+    <li><span class="n">03</span><b>Tap any picture</b>It opens the whole page as one long picture. The blue button opens the working preview.</li>
+  </ol>
+  <nav class="toc"><a href="#estimate">Estimate funnel</a><a href="#steps">Form steps</a><a href="#states">Errors, focus, hover</a><a href="#call">Call page</a><a href="#calendar">Calendar</a><a href="#optin">Opt-in</a><a href="#delivery">Delivery</a><a href="#demo">AI demo</a><a href="#proposal">Proposal</a><a href="#stylesheet">One stylesheet</a></nav>
+
+<section id="estimate">
+  <span class="kick">Page 1 &middot; five versions</span>
+  <h2>The estimate funnel</h2>
+  <p class="sub">The same words and the same seven form steps in all five. Only the layout of the first screen changes.</p>
+  <p class="src">Copy of: our source file (plus thanks.html and book.html)</p>
+  <div class="pick"><span class="kick">AI pick</span><b>Estimate 1.</b> It keeps the two-button layout that went live on December 10, so the only thing that changes on switch day is the look. If the numbers move, we know why. Estimate 2 is the first test to run after it.</div>
+  <h3 style="margin-top:44px">Today</h3>
+  <div class="strip wide"><figure class=""><a class="shot " href="shots/before-estimate-d-full.jpg"><img src="shots/before-estimate-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure><figure class=""><a class="shot " href="shots/before-estimate-m-full.jpg"><img src="shots/before-estimate-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div>
+  <div class="strip wide"><figure class=""><a class="shot " href="shots/before-estimate-form-d-full.jpg"><img src="shots/before-estimate-form-d.jpg" alt="Today, the form open, desktop" loading="lazy"></a><figcaption>Today, the form open, desktop</figcaption></figure><figure class=""><a class="shot " href="shots/before-estimate-form-m-full.jpg"><img src="shots/before-estimate-form-m.jpg" alt="Today, the form open, phone" loading="lazy"></a><figcaption>Today, the form open, phone</figcaption></figure></div>
+  <div class="ver is-pick" id="estimate-1">
+  <div class="vh"><span class="num">Estimate 1</span><span class="what">Today's layout</span><span class="tag">AI pick</span></div>
+  <p>The headline, then two buttons. The form opens when the first button is tapped. Same layout as the page that is live now.</p>
+  <div class="links"><a class="open" href="estimate-1/index.html">Open Estimate 1</a><a href="shots/after-estimate-1-d-full.jpg">Whole page, desktop</a><a href="shots/after-estimate-1-m-full.jpg">Whole page, phone</a><a href="estimate-1/index.html?step=4">Jump to a middle step</a></div>
+  <div class="vs3"><div class="today"><figure class=""><a class="shot " href="shots/before-estimate-d-full.jpg"><img src="shots/before-estimate-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure><figure class="ph"><a class="shot " href="shots/before-estimate-m-full.jpg"><img src="shots/before-estimate-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div><figure class=""><a class="shot " href="shots/after-estimate-1-d-full.jpg"><img src="shots/after-estimate-1-d.jpg" alt="Estimate 1, desktop, first screen" loading="lazy"></a><figcaption>Estimate 1, desktop, first screen</figcaption></figure><figure class=""><a class="shot " href="shots/after-estimate-1-m-full.jpg"><img src="shots/after-estimate-1-m.jpg" alt="Estimate 1, phone, first screen" loading="lazy"></a><figcaption>Estimate 1, phone, first screen</figcaption></figure></div>
+</div>
+<div class="ver" id="estimate-2">
+  <div class="vh"><span class="num">Estimate 2</span><span class="what">Form on the first screen</span></div>
+  <p>Centred. The form sits right under the headline. The call is a quiet line under the form, not a second button.</p>
+  <div class="links"><a class="open" href="estimate-2/index.html">Open Estimate 2</a><a href="shots/after-estimate-2-d-full.jpg">Whole page, desktop</a><a href="shots/after-estimate-2-m-full.jpg">Whole page, phone</a><a href="estimate-2/index.html?step=4">Jump to a middle step</a></div>
+  <div class="vs3"><div class="today"><figure class=""><a class="shot " href="shots/before-estimate-d-full.jpg"><img src="shots/before-estimate-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure><figure class="ph"><a class="shot " href="shots/before-estimate-m-full.jpg"><img src="shots/before-estimate-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div><figure class=""><a class="shot " href="shots/after-estimate-2-d-full.jpg"><img src="shots/after-estimate-2-d.jpg" alt="Estimate 2, desktop, first screen" loading="lazy"></a><figcaption>Estimate 2, desktop, first screen</figcaption></figure><figure class=""><a class="shot " href="shots/after-estimate-2-m-full.jpg"><img src="shots/after-estimate-2-m.jpg" alt="Estimate 2, phone, first screen" loading="lazy"></a><figcaption>Estimate 2, phone, first screen</figcaption></figure></div>
+</div>
+<div class="ver" id="estimate-3">
+  <div class="vh"><span class="num">Estimate 3</span><span class="what">Form first, nothing else</span></div>
+  <p>A small headline, one line, the form, then the reviews. No other sections. It uses only the first sentence of the line under the headline, and leaves out How it works and the closing section.</p>
+  <div class="links"><a class="open" href="estimate-3/index.html">Open Estimate 3</a><a href="shots/after-estimate-3-d-full.jpg">Whole page, desktop</a><a href="shots/after-estimate-3-m-full.jpg">Whole page, phone</a><a href="estimate-3/index.html?step=4">Jump to a middle step</a></div>
+  <div class="vs3"><div class="today"><figure class=""><a class="shot " href="shots/before-estimate-d-full.jpg"><img src="shots/before-estimate-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure><figure class="ph"><a class="shot " href="shots/before-estimate-m-full.jpg"><img src="shots/before-estimate-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div><figure class=""><a class="shot " href="shots/after-estimate-3-d-full.jpg"><img src="shots/after-estimate-3-d.jpg" alt="Estimate 3, desktop, first screen" loading="lazy"></a><figcaption>Estimate 3, desktop, first screen</figcaption></figure><figure class=""><a class="shot " href="shots/after-estimate-3-m-full.jpg"><img src="shots/after-estimate-3-m.jpg" alt="Estimate 3, phone, first screen" loading="lazy"></a><figcaption>Estimate 3, phone, first screen</figcaption></figure></div>
+</div>
+<div class="ver" id="estimate-4">
+  <div class="vh"><span class="num">Estimate 4</span><span class="what">Video beside the form</span></div>
+  <p>A 16:9 place for a sales video on the left, the form on the right. The place is empty until there is a video.</p>
+  <div class="links"><a class="open" href="estimate-4/index.html">Open Estimate 4</a><a href="shots/after-estimate-4-d-full.jpg">Whole page, desktop</a><a href="shots/after-estimate-4-m-full.jpg">Whole page, phone</a><a href="estimate-4/index.html?step=4">Jump to a middle step</a></div>
+  <div class="vs3"><div class="today"><figure class=""><a class="shot " href="shots/before-estimate-d-full.jpg"><img src="shots/before-estimate-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure><figure class="ph"><a class="shot " href="shots/before-estimate-m-full.jpg"><img src="shots/before-estimate-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div><figure class=""><a class="shot " href="shots/after-estimate-4-d-full.jpg"><img src="shots/after-estimate-4-d.jpg" alt="Estimate 4, desktop, first screen" loading="lazy"></a><figcaption>Estimate 4, desktop, first screen</figcaption></figure><figure class=""><a class="shot " href="shots/after-estimate-4-m-full.jpg"><img src="shots/after-estimate-4-m.jpg" alt="Estimate 4, phone, first screen" loading="lazy"></a><figcaption>Estimate 4, phone, first screen</figcaption></figure></div>
+</div>
+<div class="ver" id="estimate-5">
+  <div class="vh"><span class="num">Estimate 5</span><span class="what">Words left, form right</span></div>
+  <p>The headline on the left, the form on the right, both on the first screen.</p>
+  <div class="links"><a class="open" href="estimate-5/index.html">Open Estimate 5</a><a href="shots/after-estimate-5-d-full.jpg">Whole page, desktop</a><a href="shots/after-estimate-5-m-full.jpg">Whole page, phone</a><a href="estimate-5/index.html?step=4">Jump to a middle step</a></div>
+  <div class="vs3"><div class="today"><figure class=""><a class="shot " href="shots/before-estimate-d-full.jpg"><img src="shots/before-estimate-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure><figure class="ph"><a class="shot " href="shots/before-estimate-m-full.jpg"><img src="shots/before-estimate-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div><figure class=""><a class="shot " href="shots/after-estimate-5-d-full.jpg"><img src="shots/after-estimate-5-d.jpg" alt="Estimate 5, desktop, first screen" loading="lazy"></a><figcaption>Estimate 5, desktop, first screen</figcaption></figure><figure class=""><a class="shot " href="shots/after-estimate-5-m-full.jpg"><img src="shots/after-estimate-5-m.jpg" alt="Estimate 5, phone, first screen" loading="lazy"></a><figcaption>Estimate 5, phone, first screen</figcaption></figure></div>
+</div>
+
+</section>
+
+<section id="steps">
+  <span class="kick">Estimate 1 &middot; clicked through</span>
+  <h2>Every step of the form</h2>
+  <p class="sub">Clicked through headless on a phone and on a desktop, in all five versions: seven steps, the sent screen, then the thank-you page. 14 of 14 walks passed every step.</p>
+  <div class="strip"><figure class=""><a class="shot " href="shots/walk-est1-m-0.jpg"><img src="shots/walk-est1-m-0.jpg" alt="Step 1 of 7" loading="lazy"></a><figcaption>Step 1 of 7</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-m-1.jpg"><img src="shots/walk-est1-m-1.jpg" alt="Step 2 of 7" loading="lazy"></a><figcaption>Step 2 of 7</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-m-2.jpg"><img src="shots/walk-est1-m-2.jpg" alt="Step 3 of 7" loading="lazy"></a><figcaption>Step 3 of 7</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-m-3.jpg"><img src="shots/walk-est1-m-3.jpg" alt="Step 4 of 7" loading="lazy"></a><figcaption>Step 4 of 7</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-m-4.jpg"><img src="shots/walk-est1-m-4.jpg" alt="Step 5 of 7" loading="lazy"></a><figcaption>Step 5 of 7</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-m-5.jpg"><img src="shots/walk-est1-m-5.jpg" alt="Step 6 of 7" loading="lazy"></a><figcaption>Step 6 of 7</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-m-6.jpg"><img src="shots/walk-est1-m-6.jpg" alt="Step 7 of 7" loading="lazy"></a><figcaption>Step 7 of 7</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-m-7.jpg"><img src="shots/walk-est1-m-7.jpg" alt="Sent" loading="lazy"></a><figcaption>Sent</figcaption></figure></div>
+  <div class="strip three"><figure class=""><a class="shot " href="shots/walk-est1-d-0.jpg"><img src="shots/walk-est1-d-0.jpg" alt="Desktop, step 1" loading="lazy"></a><figcaption>Desktop, step 1</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-d-4.jpg"><img src="shots/walk-est1-d-4.jpg" alt="Desktop, step 5" loading="lazy"></a><figcaption>Desktop, step 5</figcaption></figure><figure class=""><a class="shot " href="shots/walk-est1-d-6.jpg"><img src="shots/walk-est1-d-6.jpg" alt="Desktop, step 7" loading="lazy"></a><figcaption>Desktop, step 7</figcaption></figure></div>
+  <h3 style="margin-top:44px">After the form</h3>
+  <div class="ba">
+    <div class="col d"><figure class=""><a class="shot " href="shots/before-estimate-thanks-d-full.jpg"><img src="shots/before-estimate-thanks-d.jpg" alt="Today, thank-you page" loading="lazy"></a><figcaption>Today, thank-you page</figcaption></figure></div>
+    <div class="col d"><figure class=""><a class="shot " href="shots/after-estimate-thanks-d-full.jpg"><img src="shots/after-estimate-thanks-d.jpg" alt="New look, thank-you page" loading="lazy"></a><figcaption>New look, thank-you page</figcaption></figure></div>
+    <div class="col m"><figure class=""><a class="shot " href="shots/before-estimate-thanks-m-full.jpg"><img src="shots/before-estimate-thanks-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div>
+    <div class="col m"><figure class=""><a class="shot " href="shots/after-estimate-thanks-m-full.jpg"><img src="shots/after-estimate-thanks-m.jpg" alt="New look, phone" loading="lazy"></a><figcaption>New look, phone</figcaption></figure></div>
+  </div>
+  <div class="ba">
+    <div class="col d"><figure class=""><a class="shot " href="shots/before-estimate-book-d-full.jpg"><img src="shots/before-estimate-book-d.jpg" alt="Today, pick a time" loading="lazy"></a><figcaption>Today, pick a time</figcaption></figure></div>
+    <div class="col d"><figure class=""><a class="shot " href="shots/after-estimate-book-d-full.jpg"><img src="shots/after-estimate-book-d.jpg" alt="New look, pick a time" loading="lazy"></a><figcaption>New look, pick a time</figcaption></figure></div>
+    <div class="col m"><figure class=""><a class="shot " href="shots/before-estimate-book-m-full.jpg"><img src="shots/before-estimate-book-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div>
+    <div class="col m"><figure class=""><a class="shot " href="shots/after-estimate-book-m-full.jpg"><img src="shots/after-estimate-book-m.jpg" alt="New look, phone" loading="lazy"></a><figcaption>New look, phone</figcaption></figure></div>
+  </div>
+  <p class="sub">The white area in the "today" pictures is where the booking calendar loads on the live page. It was blocked here on purpose, so nothing left this Mac.</p>
+</section>
+
+<section id="states">
+  <span class="kick">Estimate 1 &middot; the states</span>
+  <h2>Errors, a focused field, a hovered button</h2>
+  <p class="sub">The error color is the warm orange of the kit. It is the only place orange appears.</p>
+  <div class="strip three"><figure class=""><a class="shot " href="shots/state-error-email-d.jpg"><img src="shots/state-error-email-d.jpg" alt="A wrong email" loading="lazy"></a><figcaption>A wrong email</figcaption></figure><figure class=""><a class="shot " href="shots/state-error-empty-d.jpg"><img src="shots/state-error-empty-d.jpg" alt="An empty required field" loading="lazy"></a><figcaption>An empty required field</figcaption></figure><figure class=""><a class="shot " href="shots/state-error-soft-d.jpg"><img src="shots/state-error-soft-d.jpg" alt="The soft nudge (name, phone)" loading="lazy"></a><figcaption>The soft nudge (name, phone)</figcaption></figure></div>
+  <div class="strip three"><figure class=""><a class="shot " href="shots/state-focus-d.jpg"><img src="shots/state-focus-d.jpg" alt="A focused field" loading="lazy"></a><figcaption>A focused field</figcaption></figure><figure class=""><a class="shot " href="shots/state-hover-d.jpg"><img src="shots/state-hover-d.jpg" alt="A hovered button" loading="lazy"></a><figcaption>A hovered button</figcaption></figure><figure class=""><a class="shot " href="shots/state-picked-d.jpg"><img src="shots/state-picked-d.jpg" alt="Picked options" loading="lazy"></a><figcaption>Picked options</figcaption></figure></div>
+  <div class="strip"><figure class=""><a class="shot " href="shots/state-error-email-m.jpg"><img src="shots/state-error-email-m.jpg" alt="Wrong email, phone" loading="lazy"></a><figcaption>Wrong email, phone</figcaption></figure><figure class=""><a class="shot " href="shots/state-error-empty-m.jpg"><img src="shots/state-error-empty-m.jpg" alt="Empty field, phone" loading="lazy"></a><figcaption>Empty field, phone</figcaption></figure><figure class=""><a class="shot " href="shots/state-focus-m.jpg"><img src="shots/state-focus-m.jpg" alt="Focused field, phone" loading="lazy"></a><figcaption>Focused field, phone</figcaption></figure><figure class=""><a class="shot " href="shots/state-call-error-m.jpg"><img src="shots/state-call-error-m.jpg" alt="Call page, a missing answer" loading="lazy"></a><figcaption>Call page, a missing answer</figcaption></figure></div>
+  <table>
+    <tr><th>What</th><th>Colors</th><th>Contrast</th></tr>
+    <tr><td>Error words on the card</td><td class="sw"><i style="background:#FF8A3D"></i>#FF8A3D on #121418</td><td>7.9 to 1</td></tr>
+    <tr><td>Button words on the blue</td><td class="sw"><i style="background:#3B9DFF"></i>#04111F on #3B9DFF</td><td>6.7 to 1</td></tr>
+    <tr><td>Button words on the hovered blue</td><td class="sw"><i style="background:#62B1FF"></i>#04111F on #62B1FF</td><td>8.4 to 1</td></tr>
+    <tr><td>Grey words on the page</td><td class="sw"><i style="background:#A9AFB9"></i>#A9AFB9 on #0A0B0D</td><td>8.9 to 1</td></tr>
+    <tr><td>Grey words on the card</td><td class="sw"><i style="background:#A9AFB9"></i>#A9AFB9 on #121418</td><td>8.4 to 1</td></tr>
+    <tr><td>Typed words in a field</td><td class="sw"><i style="background:#FFFFFF"></i>#FFFFFF on #1A1D23</td><td>16.9 to 1</td></tr>
+    <tr><td>Blue words on the page</td><td class="sw"><i style="background:#3B9DFF"></i>#3B9DFF on #0A0B0D</td><td>7.0 to 1</td></tr>
+    <tr><td>Example words in an empty field</td><td class="sw"><i style="background:#5A626E"></i>#5A626E on #1A1D23</td><td>2.7 to 1 (a hint, not content)</td></tr>
+  </table>
+</section>
+
+<section id="call">
+  <span class="kick">Page 2</span>
+  <h2>The call page</h2>
+  <p class="sub">The one shared call page: contact first, four questions, then the time picker for a fit or the free resources for the rest.</p>
+  <p class="src">Copy of: our source file</p>
+  <div class="links"><a class="open" href="call/index.html">Open the preview</a><a href="shots/after-call-d-full.jpg">Whole page, desktop</a><a href="shots/after-call-m-full.jpg">Whole page, phone</a><a href="shots/before-call-d-full.jpg">Today, whole page</a></div>
+  <div class="ba">
+  <div class="col d"><figure class=""><a class="shot " href="shots/before-call-d-full.jpg"><img src="shots/before-call-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure></div>
+  <div class="col d"><figure class=""><a class="shot " href="shots/after-call-d-full.jpg"><img src="shots/after-call-d.jpg" alt="New look, desktop" loading="lazy"></a><figcaption>New look, desktop</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/before-call-m-full.jpg"><img src="shots/before-call-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/after-call-m-full.jpg"><img src="shots/after-call-m.jpg" alt="New look, phone" loading="lazy"></a><figcaption>New look, phone</figcaption></figure></div>
+</div>
+  <h3 style="margin-top:44px">The steps of the call page</h3>
+  <div class="strip six"><figure class=""><a class="shot " href="shots/walk-call-m-1-error.jpg"><img src="shots/walk-call-m-1-error.jpg" alt="Step 1, a wrong email" loading="lazy"></a><figcaption>Step 1, a wrong email</figcaption></figure><figure class=""><a class="shot " href="shots/walk-call-m-2.jpg"><img src="shots/walk-call-m-2.jpg" alt="Step 2, the four questions" loading="lazy"></a><figcaption>Step 2, the four questions</figcaption></figure><figure class=""><a class="shot " href="shots/walk-call-m-2-filled.jpg"><img src="shots/walk-call-m-2-filled.jpg" alt="Step 2, answered" loading="lazy"></a><figcaption>Step 2, answered</figcaption></figure><figure class=""><a class="shot " href="shots/walk-call-m-3.jpg"><img src="shots/walk-call-m-3.jpg" alt="Step 3, a fit" loading="lazy"></a><figcaption>Step 3, a fit</figcaption></figure><figure class=""><a class="shot " href="shots/walk-call-m-book.jpg"><img src="shots/walk-call-m-book.jpg" alt="Pick a time" loading="lazy"></a><figcaption>Pick a time</figcaption></figure><figure class=""><a class="shot " href="shots/walk-call-m-4.jpg"><img src="shots/walk-call-m-4.jpg" alt="Not a fit: free resources" loading="lazy"></a><figcaption>Not a fit: free resources</figcaption></figure></div>
+  <h3 style="margin-top:44px" id="calendar">Where the booking calendar sits</h3>
+  <p class="sub">The box stands in for the HighLevel booking calendar. The real calendar widget keeps its own colors until the team re-themes it in HighLevel.</p>
+  <div class="strip wide"><figure class=""><a class="shot " href="shots/state-calendar-d.jpg"><img src="shots/state-calendar-d.jpg" alt="The calendar place, desktop" loading="lazy"></a><figcaption>The calendar place, desktop</figcaption></figure><figure class=""><a class="shot " href="shots/state-calendar-m.jpg"><img src="shots/state-calendar-m.jpg" alt="The calendar place, phone" loading="lazy"></a><figcaption>The calendar place, phone</figcaption></figure></div>
+</section>
+
+<section id="optin">
+  <span class="kick">Page 3</span>
+  <h2>An opt-in page: the free A2P slide deck</h2>
+  <p class="sub">The three slide pictures are the real ones from today, so they still show the old look. They need a fresh export once the deck itself is re-dressed.</p>
+  <p class="src">Copy of: our source file</p>
+  <div class="links"><a class="open" href="optin/index.html">Open the preview</a><a href="shots/after-optin-d-full.jpg">Whole page, desktop</a><a href="shots/after-optin-m-full.jpg">Whole page, phone</a><a href="shots/before-optin-d-full.jpg">Today, whole page</a></div>
+  <div class="ba">
+  <div class="col d"><figure class=""><a class="shot " href="shots/before-optin-d-full.jpg"><img src="shots/before-optin-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure></div>
+  <div class="col d"><figure class=""><a class="shot " href="shots/after-optin-d-full.jpg"><img src="shots/after-optin-d.jpg" alt="New look, desktop" loading="lazy"></a><figcaption>New look, desktop</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/before-optin-m-full.jpg"><img src="shots/before-optin-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/after-optin-m-full.jpg"><img src="shots/after-optin-m.jpg" alt="New look, phone" loading="lazy"></a><figcaption>New look, phone</figcaption></figure></div>
+</div>
+  
+</section>
+
+<section id="delivery">
+  <span class="kick">Page 4</span>
+  <h2>A delivery page: the Funnel Builder</h2>
+  <p class="sub">The second button is solid now (today it is an outline). The preview shows only the opening of the Funnel Builder text.</p>
+  <p class="src">Copy of: our source file</p>
+  <div class="links"><a class="open" href="delivery/index.html">Open the preview</a><a href="shots/after-delivery-d-full.jpg">Whole page, desktop</a><a href="shots/after-delivery-m-full.jpg">Whole page, phone</a><a href="shots/before-delivery-d-full.jpg">Today, whole page</a></div>
+  <div class="ba">
+  <div class="col d"><figure class=""><a class="shot " href="shots/before-delivery-d-full.jpg"><img src="shots/before-delivery-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure></div>
+  <div class="col d"><figure class=""><a class="shot " href="shots/after-delivery-d-full.jpg"><img src="shots/after-delivery-d.jpg" alt="New look, desktop" loading="lazy"></a><figcaption>New look, desktop</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/before-delivery-m-full.jpg"><img src="shots/before-delivery-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/after-delivery-m-full.jpg"><img src="shots/after-delivery-m.jpg" alt="New look, phone" loading="lazy"></a><figcaption>New look, phone</figcaption></figure></div>
+</div>
+  
+</section>
+
+<section id="demo">
+  <span class="kick">Page 5</span>
+  <h2>The Instant AI Demo</h2>
+  <p class="sub">A made-up dental studio. The tiles no longer float, the windows are dark, and the experts button and the chips under each window are not on this copy.</p>
+  <p class="src">Copy of: our source file (renderDemoPage, with made-up data)</p>
+  <div class="links"><a class="open" href="demo/index.html">Open the preview</a><a href="shots/after-demo-d-full.jpg">Whole page, desktop</a><a href="shots/after-demo-m-full.jpg">Whole page, phone</a><a href="shots/before-demo-d-full.jpg">Today, whole page</a></div>
+  <div class="ba">
+  <div class="col d"><figure class=""><a class="shot " href="shots/before-demo-d-full.jpg"><img src="shots/before-demo-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure></div>
+  <div class="col d"><figure class=""><a class="shot " href="shots/after-demo-d-full.jpg"><img src="shots/after-demo-d.jpg" alt="New look, desktop" loading="lazy"></a><figcaption>New look, desktop</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/before-demo-m-full.jpg"><img src="shots/before-demo-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/after-demo-m-full.jpg"><img src="shots/after-demo-m.jpg" alt="New look, phone" loading="lazy"></a><figcaption>New look, phone</figcaption></figure></div>
+</div>
+  <h3 style="margin-top:44px">The windows that open on a tile</h3>
+  <div class="strip two"><figure class=""><a class="shot " href="shots/after-demo-open-0-d.jpg"><img src="shots/after-demo-open-0-d.jpg" alt="Customer journey" loading="lazy"></a><figcaption>Customer journey</figcaption></figure><figure class=""><a class="shot " href="shots/after-demo-open-2-d.jpg"><img src="shots/after-demo-open-2-d.jpg" alt="Funnel page" loading="lazy"></a><figcaption>Funnel page</figcaption></figure><figure class=""><a class="shot " href="shots/after-demo-open-4-d.jpg"><img src="shots/after-demo-open-4-d.jpg" alt="Sales pipeline" loading="lazy"></a><figcaption>Sales pipeline</figcaption></figure><figure class=""><a class="shot " href="shots/after-demo-open-6-d.jpg"><img src="shots/after-demo-open-6-d.jpg" alt="Booking system" loading="lazy"></a><figcaption>Booking system</figcaption></figure></div>
+  <div class="strip"><figure class=""><a class="shot " href="shots/after-demo-open-1-m.jpg"><img src="shots/after-demo-open-1-m.jpg" alt="A day in your life, phone" loading="lazy"></a><figcaption>A day in your life, phone</figcaption></figure><figure class=""><a class="shot " href="shots/after-demo-open-3-m.jpg"><img src="shots/after-demo-open-3-m.jpg" alt="Follow-up, phone" loading="lazy"></a><figcaption>Follow-up, phone</figcaption></figure><figure class=""><a class="shot " href="shots/after-demo-open-5-m.jpg"><img src="shots/after-demo-open-5-m.jpg" alt="Reviews, phone" loading="lazy"></a><figcaption>Reviews, phone</figcaption></figure><figure class=""><a class="shot " href="shots/after-demo-open-7-m.jpg"><img src="shots/after-demo-open-7-m.jpg" alt="AI assistant, phone" loading="lazy"></a><figcaption>AI assistant, phone</figcaption></figure></div>
+  <div class="strip two"><figure class=""><a class="shot " href="shots/before-demo-open-d-full.jpg"><img src="shots/before-demo-open-d.jpg" alt="Today: a window, desktop" loading="lazy"></a><figcaption>Today: a window, desktop</figcaption></figure><figure class=""><a class="shot " href="shots/after-demo-open-d-full.jpg"><img src="shots/after-demo-open-d.jpg" alt="New look: the same window" loading="lazy"></a><figcaption>New look: the same window</figcaption></figure></div>
+</section>
+
+<section id="proposal">
+  <span class="kick">Page 6</span>
+  <h2>A proposal page</h2>
+  <p class="sub">A made-up business and a placeholder price. This page type is the older one: a lead's link opens the AI demo today when one exists.</p>
+  <p class="src">Copy of: our source file (buildProposalHtml)</p>
+  <div class="links"><a class="open" href="proposal/index.html">Open the preview</a><a href="shots/after-proposal-d-full.jpg">Whole page, desktop</a><a href="shots/after-proposal-m-full.jpg">Whole page, phone</a><a href="shots/before-proposal-d-full.jpg">Today, whole page</a></div>
+  <div class="ba">
+  <div class="col d"><figure class=""><a class="shot " href="shots/before-proposal-d-full.jpg"><img src="shots/before-proposal-d.jpg" alt="Today, desktop" loading="lazy"></a><figcaption>Today, desktop</figcaption></figure></div>
+  <div class="col d"><figure class=""><a class="shot " href="shots/after-proposal-d-full.jpg"><img src="shots/after-proposal-d.jpg" alt="New look, desktop" loading="lazy"></a><figcaption>New look, desktop</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/before-proposal-m-full.jpg"><img src="shots/before-proposal-m.jpg" alt="Today, phone" loading="lazy"></a><figcaption>Today, phone</figcaption></figure></div>
+  <div class="col m"><figure class=""><a class="shot " href="shots/after-proposal-m-full.jpg"><img src="shots/after-proposal-m.jpg" alt="New look, phone" loading="lazy"></a><figcaption>New look, phone</figcaption></figure></div>
+</div>
+  
+</section>
+
+<section id="stylesheet">
+  <span class="kick">The shared stylesheet</span>
+  <h2>What one file changes on its own</h2>
+  <p class="sub">The real call, opt-in and delivery pages below were rendered with one change: their sf.css was swapped for <a href="sf-next.css">sf-next.css</a>. Not one line of their markup was touched. Everything flips except the icon: the name shows as words only until the page gets the new logo line.</p>
+  <div class="strip two"><figure class=""><a class="shot " href="shots/before-call-d-full.jpg"><img src="shots/before-call-d.jpg" alt="Call page today" loading="lazy"></a><figcaption>Call page today</figcaption></figure><figure class=""><a class="shot " href="shots/swap-call-d-full.jpg"><img src="shots/swap-call-d.jpg" alt="Call page, stylesheet swapped only" loading="lazy"></a><figcaption>Call page, stylesheet swapped only</figcaption></figure></div>
+  <div class="strip two"><figure class=""><a class="shot " href="shots/before-optin-d-full.jpg"><img src="shots/before-optin-d.jpg" alt="Opt-in today" loading="lazy"></a><figcaption>Opt-in today</figcaption></figure><figure class=""><a class="shot " href="shots/swap-optin-d-full.jpg"><img src="shots/swap-optin-d.jpg" alt="Opt-in, stylesheet swapped only" loading="lazy"></a><figcaption>Opt-in, stylesheet swapped only</figcaption></figure></div>
+  <div class="strip two"><figure class=""><a class="shot " href="shots/before-delivery-d-full.jpg"><img src="shots/before-delivery-d.jpg" alt="Delivery today" loading="lazy"></a><figcaption>Delivery today</figcaption></figure><figure class=""><a class="shot " href="shots/swap-delivery-d-full.jpg"><img src="shots/swap-delivery-d.jpg" alt="Delivery, stylesheet swapped only" loading="lazy"></a><figcaption>Delivery, stylesheet swapped only</figcaption></figure></div>
+  <div class="strip"><figure class=""><a class="shot " href="shots/swap-call-m-full.jpg"><img src="shots/swap-call-m.jpg" alt="Call, phone" loading="lazy"></a><figcaption>Call, phone</figcaption></figure><figure class=""><a class="shot " href="shots/swap-optin-m-full.jpg"><img src="shots/swap-optin-m.jpg" alt="Opt-in, phone" loading="lazy"></a><figcaption>Opt-in, phone</figcaption></figure><figure class=""><a class="shot " href="shots/swap-delivery-m-full.jpg"><img src="shots/swap-delivery-m.jpg" alt="Delivery, phone" loading="lazy"></a><figcaption>Delivery, phone</figcaption></figure></div>
+  <ul class="plain">
+    <li><b>Flip from the stylesheet alone:</b> every page built on style.css plus sf.css (the call page, the opt-in pages, the kit, deck and thank-you pages of each video funnel). Only the logo line needs a touch.</li>
+    <li><b>Need their own work:</b> the estimate funnel with its thank-you and booking pages, the AI demo, and the proposal page. Each carries its own colors inside the page file, so the stylesheet cannot reach them.</li>
+    <li><b>Stay as they are:</b> the booking calendar (HighLevel draws it) and the slide pictures on the opt-in pages (they are pictures of the old deck).</li>
+  </ul>
+</section>
+
+  <footer>Review page of the page lane. Built from the local page files. Nothing on this page or behind its links is live.</footer>
+</div>
+<script src="logo.js"></script>
+</body>
+</html>

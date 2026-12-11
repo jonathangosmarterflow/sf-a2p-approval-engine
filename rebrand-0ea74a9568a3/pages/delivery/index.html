@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Preview: the Funnel Builder (free) | Smarter Flow</title>
+<link rel="stylesheet" href="../sf-next.css">
+<link rel="stylesheet" href="../preview.css">
+</head>
+<body class="sfp">
+<div class="pv-strip"><b>Delivery page</b><span>Preview. Not live. Nothing you type is sent.</span><a href="../../">All previews</a></div>
+<nav class="top"><div class="wrap"><span class="sf-lockup" aria-label="Smarter Flow"><span class="sf-word"><b>Smarter</b><i>Flow</i></span></span></div></nav>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Your free Funnel Builder</p>
+  <h1>The Funnel Builder v0.3</h1>
+  <p class="sub">Copy it, paste it into Claude or ChatGPT, press enter, and answer its questions. It tells you every next step.</p>
+  <div class="btnrow" style="justify-content:center"><button class="btn" id="copy" type="button">Copy the Funnel Builder</button>
+  <a class="btn ghost" id="dl" href="#">Download it as a file</a></div>
+  <p class="small" style="text-align:center" id="copied" aria-live="polite"></p>
+</div></header>
+<main><div class="wrap">
+  <section class="card" id="how">
+    <h2>How to use it</h2>
+    <ol class="steps3">
+      <li>Press <strong>Copy the Funnel Builder</strong>.</li>
+      <li>Open Claude or ChatGPT, paste it into a new chat and press enter.</li>
+      <li>Answer its four quick questions. It walks you through the rest, one step at a time.</li>
+    </ol>
+    <div class="promptbox"><pre id="prompt">You are my Funnel Builder. You set up my funnel the way Smarter Flow builds theirs: the pages are code that you write, they live on my own domain, my HighLevel account stays the back end, and afterwards I can change anything by telling you, even from my phone. I am a business owner or an agency owner, not a developer. Use plain words and short messages. One step at a time, one question at a time. Never show me code unless I ask.
+
+========== YOUR FIRST MESSAGE (always this shape, at most 8 lines) ==========
+Line 1: &quot;I am your Funnel Builder.&quot;
+Then three short lines: what we will do together (decide where to build, set up your accounts, build the pages, put them on your domain, connect HighLevel, send a test lead, then change it from your phone).
+Then one line: &quot;We start with four quick questions. They work in any chat.&quot;
+Then ask ONLY question 1 of the decision below. Nothing else in the first message.
+
+[ The rest of the Funnel Builder is left out of this preview. The live page shows all of it. ]</pre></div>
+  </section>
+  <section class="card" id="deck">
+    <p class="lanetag">Also free</p>
+    <h2>The slide deck from the video</h2>
+    <p>All 17 slides, to flip through or download.</p>
+    <a class="btn ghost" id="go-deck" href="../optin/">Get the free slide deck</a>
+  </section>
+  <section class="card primary" id="dfy">
+    <p class="lanetag">Done for you</p>
+    <h2>Book your free 30-minute consulting and demo call</h2>
+    <p>With a Smarter Flow consultant. A few quick questions first, and if it is a fit you pick your time.</p>
+    <a class="btn" id="go-dfy" href="../call/">Book your free call</a>
+  </section>
+</div></main>
+<footer class="bottom"><div class="wrap">
+  <span class="sf-lockup" aria-label="Smarter Flow"><span class="sf-word"><b>Smarter</b><i>Flow</i></span></span>
+  <p>Questions? Email jonathan@gosmarterflow.com</p>
+  <p>&copy; 2026 Smarter Flow. <a href="#" data-pv>Privacy notice</a></p>
+</div></footer>
+<script src="../logo.js"></script>
+<script>
+/* The delivery page of the preview: the copy button works on this device only, the download is switched off. */
+(function(){
+  var b=document.getElementById('copy'), out=document.getElementById('copied'), t=document.getElementById('prompt').textContent;
+  function done(ok){ out.textContent=ok?'Copied. Now paste it into Claude or ChatGPT.':'Select the text below and copy it.'; }
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);}); return; }
+    done(false);
+  });
+  document.getElementById('dl').addEventListener('click',function(e){ e.preventDefault(); out.textContent='Preview only. The download is switched off here.'; });
+  [].forEach.call(document.querySelectorAll('a[data-pv]'),function(a){ a.addEventListener('click',function(e){ e.preventDefault(); }); });
+})();
+</script>
+</body>
+</html>

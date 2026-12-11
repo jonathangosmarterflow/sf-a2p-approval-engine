@@ -1,0 +1,7 @@
+Smarter Flow, new look. Colors to type into Stripe (Settings, Branding).
+
+Brand color:   #0A0B0D   (near-black, the page background of the brand)
+Accent color:  #3B9DFF   (the one blue, used for buttons and links)
+
+If Stripe puts white text on the blue button, that is Stripe's choice and fine there.
+On our own pages the text on the blue button is #04111F.
